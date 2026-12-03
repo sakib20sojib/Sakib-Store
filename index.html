@@ -1,343 +1,369 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="theme-color" content="#15803d" />
-<title>সাকিব স্টোর | অনলাইন মুদি দোকান</title>
-<style>
-:root {
---primary: #15803d;
---primary-dark: #166534;
---bg: #f8fafc;
---card: #ffffff;
---text: #0f172a;
---muted: #64748b;
---border: #e2e8f0;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-body { background: var(--bg); color: var(--text); padding-bottom: 80px; }
-header {
-background: var(--primary); color: #fff; padding: 14px 16px;
-position: sticky; top: 0; z-index: 20; display: flex;
-justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
-}
-header h1 { font-size: 1.15rem; }
-.nav-btns { display: flex; gap: 8px; flex-wrap: wrap; }
-.btn {
-border: none; border-radius: 8px; padding: 8px 12px;
-cursor: pointer; font-weight: 600; font-size: 0.9rem;
-}
-.btn-light { background: #fff; color: var(--primary-dark); }
-.btn-primary { background: var(--primary); color: #fff; }
-.btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
-.container { max-width: 960px; margin: 16px auto; padding: 0 14px; }
-.controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
-input, select {
-padding: 10px 12px; border: 1px solid var(--border);
-border-radius: 8px; background: #fff; font-size: 0.95rem;
-}
-input[type="search"] { flex: 1; min-width: 200px; }
-.grid {
-display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-gap: 14px;
-}
-.card {
-background: var(--card); border: 1px solid var(--border);
-border-radius: 12px; padding: 14px; display: flex;
-flex-direction: column; justify-content: space-between; gap: 10px;
-}
-.badge {
-display: inline-block; font-size: 0.75rem; background: #dcfce7;
-color: var(--primary-dark); padding: 3px 8px; border-radius: 999px; width: fit-content;
-}
-.price { font-size: 1.05rem; font-weight: 700; color: var(--primary-dark); }
-.panel {
-background: var(--card); border: 1px solid var(--border);
-border-radius: 12px; padding: 16px; margin-bottom: 16px;
-}
-.hidden { display: none; }
-.cart-item, .order-row {
-display: flex; justify-content: space-between; align-items: center;
-padding: 10px 0; border-bottom: 1px solid var(--border); gap: 8px; flex-wrap: wrap;
-}
-.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
-.notice {
-font-size: 0.85rem; color: var(--muted); margin-bottom: 12px;
-background: #f1f5f9; padding: 8px 12px; border-radius: 8px;
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#15803d" />
+  <link rel="manifest" href="manifest.json" />
+  <title>সাকিব স্টোর | অনলাইন মুদি দোকান</title>
+  <style>
+    :root {
+      --primary: #15803d;
+      --primary-dark: #166534;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 80px; }
+    header {
+      background: var(--primary); color: #fff; padding: 14px 16px;
+      position: sticky; top: 0; z-index: 20; display: flex;
+      justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    header h1 { font-size: 1.15rem; }
+    .nav-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: none; border-radius: 8px; padding: 8px 12px;
+      cursor: pointer; font-weight: 600; font-size: 0.9rem;
+    }
+    .btn-light { background: #fff; color: var(--primary-dark); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .container { max-width: 960px; margin: 16px auto; padding: 0 14px; }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    input, select {
+      padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: 8px; background: #fff; font-size: 0.95rem;
+    }
+    input[type="search"] { flex: 1; min-width: 200px; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; display: flex;
+      flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .badge {
+      display: inline-block; font-size: 0.75rem; background: #dcfce7;
+      color: var(--primary-dark); padding: 3px 8px; border-radius: 999px; width: fit-content;
+    }
+    .price { font-size: 1.05rem; font-weight: 700; color: var(--primary-dark); }
+    .panel {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px; margin-bottom: 16px;
+    }
+    .hidden { display: none; }
+    .cart-item, .order-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 0; border-bottom: 1px solid var(--border); gap: 8px; flex-wrap: wrap;
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+    .notice {
+      font-size: 0.85rem; color: var(--muted); margin-bottom: 12px;
+      background: #f1f5f9; padding: 8px 12px; border-radius: 8px;
+    }
+  </style>
 </head>
 <body>
-<header>
-<h1>🛒 সাকিব স্টোর</h1>
-<div class="nav-btns">
-<button class="btn btn-light" onclick="showTab('shop')">দোকান</button>
-<button class="btn btn-light" onclick="showTab('orders')">অর্ডার (<span id="orderCount">0</span>)</button>
-<button class="btn btn-light" onclick="showTab('admin')">অ্যাডমিন</button>
-<button class="btn btn-light" onclick="showTab('cart')">কার্ট (<span id="cartCount">0</span>)</button>
-</div>
-</header>
+  <header>
+    <h1>🛒 সাকিব স্টোর</h1>
+    <div class="nav-btns">
+      <button class="btn btn-light" onclick="showTab('shop')">দোকান</button>
+      <button class="btn btn-light" onclick="showTab('orders')">অর্ডার (<span id="orderCount">0</span>)</button>
+      <button class="btn btn-light" onclick="showTab('admin')">অ্যাডমিন</button>
+      <button class="btn btn-light" onclick="showTab('cart')">কার্ট (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
 
-<main class="container">
-<div id="statusNotice" class="notice">Firestore ডাটাবেসের সাথে যুক্ত হচ্ছে...</div>
+  <main class="container">
+    <div id="statusNotice" class="notice">Firestore ডাটাবেসের সাথে যুক্ত হচ্ছে...</div>
 
-<!-- দোকান -->
-<section id="tab-shop">
-<div class="controls">
-<input id="searchInput" type="search" placeholder="পণ্য খুঁজুন (যেমন: চাল, ডাল, তেল, আটা)..." oninput="renderProducts()" />
-<select id="categoryFilter" onchange="renderProducts()">
-<option value="all">সব ক্যাটাগরি</option>
-<option value="চাল ও ডাল">চাল ও ডাল</option>
-<option value="তেল ও মসলা">তেল ও মসলা</option>
-<option value="আটা ও নিত্যপণ্য">আটা ও নিত্যপণ্য</option>
-</select>
-</div>
-<div id="productGrid" class="grid"></div>
-</section>
+    <!-- দোকান -->
+    <section id="tab-shop">
+      <div class="controls">
+        <input id="searchInput" type="search" placeholder="পণ্য খুঁজুন (যেমন: চাল, ডাল, তেল, আটা)..." oninput="renderProducts()" />
+        <select id="categoryFilter" onchange="renderProducts()">
+          <option value="all">সব ক্যাটাগরি</option>
+          <option value="চাল ও ডাল">চাল ও ডাল</option>
+          <option value="তেল ও মসলা">তেল ও মসলা</option>
+          <option value="আটা ও নিত্যপণ্য">আটা ও নিত্যপণ্য</option>
+        </select>
+      </div>
+      <div id="productGrid" class="grid"></div>
+    </section>
 
-<!-- কার্ট ও চেকআউট -->
-<section id="tab-cart" class="panel hidden">
-<h2>আপনার কার্ট</h2>
-<div id="cartItems" style="margin-top: 10px;"></div>
-<p style="margin-top: 12px; font-weight: 700;">মোট টাকা: ৳<span id="cartTotal">0</span></p>
-<form onsubmit="placeOrder(event)" style="margin-top: 14px;" class="form-grid">
-<input id="custName" type="text" placeholder="আপনার নাম" required />
-<input id="custPhone" type="tel" placeholder="মোবাইল নম্বর (যেমন: 017...)" required />
-<input id="custAddress" type="text" placeholder="ডেলিভারির ঠিকানা" required />
-<button class="btn btn-primary" type="submit">অর্ডার নিশ্চিত করুন</button>
-</form>
-</section>
+    <!-- কার্ট ও চেকআউট -->
+    <section id="tab-cart" class="panel hidden">
+      <h2>আপনার কার্ট</h2>
+      <div id="cartItems" style="margin-top: 10px;"></div>
+      <p style="margin-top: 12px; font-weight: 700;">মোট টাকা: ৳<span id="cartTotal">0</span></p>
+      <form onsubmit="placeOrder(event)" style="margin-top: 14px;" class="form-grid">
+        <input id="custName" type="text" placeholder="আপনার নাম" required />
+        <input id="custPhone" type="tel" placeholder="মোবাইল নম্বর (যেমন: 017...)" required />
+        <input id="custAddress" type="text" placeholder="ডেলিভারির ঠিকানা" required />
+        <button class="btn btn-primary" type="submit">অর্ডার নিশ্চিত করুন</button>
+      </form>
+    </section>
 
-<!-- অর্ডার তালিকা -->
-<section id="tab-orders" class="panel hidden">
-<h2>অর্ডারসমূহ</h2>
-<div id="ordersList" style="margin-top: 10px;"></div>
-</section>
+    <!-- অর্ডার তালিকা -->
+    <section id="tab-orders" class="panel hidden">
+      <h2>অর্ডারসমূহ</h2>
+      <div id="ordersList" style="margin-top: 10px;"></div>
+    </section>
 
-<!-- অ্যাডমিন প্যানেল -->
-<section id="tab-admin" class="panel hidden">
-<h2>নতুন পণ্য যোগ করুন</h2>
-<form onsubmit="addProduct(event)" style="margin-top: 12px;" class="form-grid">
-<input id="pName" type="text" placeholder="পণ্যের নাম (যেমন: চিনি ১ কেজি)" required />
-<input id="pPrice" type="number" placeholder="দাম (টাকায়)" min="1" required />
-<select id="pCat">
-<option value="চাল ও ডাল">চাল ও ডাল</option>
-<option value="তেল ও মসলা">তেল ও মসলা</option>
-<option value="আটা ও নিত্যপণ্য">আটা ও নিত্যপণ্য</option>
-</select>
-<button class="btn btn-primary" type="submit">পণ্য সংরক্ষণ করুন</button>
-</form>
-</section>
-</main>
+    <!-- অ্যাডমিন প্যানেল -->
+    <section id="tab-admin" class="panel hidden">
+      <h2>নতুন পণ্য যোগ করুন</h2>
+      <form onsubmit="addProduct(event)" style="margin-top: 12px;" class="form-grid">
+        <input id="pName" type="text" placeholder="পণ্যের নাম (যেমন: চিনি ১ কেজি)" required />
+        <input id="pPrice" type="number" placeholder="দাম (টাকায়)" min="1" required />
+        <select id="pCat">
+          <option value="চাল ও ডাল">চাল ও ডাল</option>
+          <option value="তেল ও মসলা">তেল ও মসলা</option>
+          <option value="আটা ও নিত্যপণ্য">আটা ও নিত্যপণ্য</option>
+        </select>
+        <button class="btn btn-primary" type="submit">পণ্য সংরক্ষণ করুন</button>
+      </form>
+    </section>
+  </main>
 
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
-import {
-getFirestore,
-collection,
-getDocs,
-addDoc,
-updateDoc,
-doc,
-serverTimestamp
-} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      getDocs,
+      addDoc,
+      updateDoc,
+      doc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
-const firebaseConfig = {
-apiKey: "AIzaSyBQC9J0ZK8Ey1XebXWssBQPGLA79N9AQwk",
-authDomain: "sakib-store5.firebaseapp.com",
-projectId: "sakib-store5",
-storageBucket: "sakib-store5.firebasestorage.app",
-messagingSenderId: "231183241434",
-appId: "1:231183241434:web:5b6d5f8861b7c0f54a15e3",
-measurementId: "G-WWPNBP78P6"
-};
+    const firebaseConfig = {
+      apiKey: "AIzaSyBQC9J0ZK8Ey1XebXWssBQPGLA79N9AQwk",
+      authDomain: "sakib-store5.firebaseapp.com",
+      projectId: "sakib-store5",
+      storageBucket: "sakib-store5.firebasestorage.app",
+      messagingSenderId: "231183241434",
+      appId: "1:231183241434:web:5b6d5f8861b7c0f54a15e3",
+      measurementId: "G-WWPNBP78P6"
+    };
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
 
-const defaultProducts = [
-{ id: "demo-1", name: "মিনিকেট চাল (১ কেজি)", price: 72, category: "চাল ও ডাল" },
-{ id: "demo-2", name: "দেশি মসুর ডাল (১ কেজি)", price: 135, category: "চাল ও ডাল" },
-{ id: "demo-3", name: "সয়াবিন তেল (১ লিটার)", price: 168, category: "তেল ও মসলা" },
-{ id: "demo-4", name: "প্যাকেট আটা (২ কেজি)", price: 110, category: "আটা ও নিত্যপণ্য" }
- ];
+    const defaultProducts = [
+      { id: "demo-1", name: "মিনিকেট চাল (১ কেজি)", price: 72, category: "চাল ও ডাল" },
+      { id: "demo-2", name: "দেশি মসুর ডাল (১ কেজি)", price: 135, category: "চাল ও ডাল" },
+      { id: "demo-3", name: "সয়াবিন তেল (১ লিটার)", price: 168, category: "তেল ও মসলা" },
+      { id: "demo-4", name: "প্যাকেট আটা (২ কেজি)", price: 110, category: "আটা ও নিত্যপণ্য" }
+    ];
 
-let products = [...defaultProducts];
-let cart = JSON.parse(localStorage.getItem("sakib_cart")) || [];
-let orders = [];
+    let products = [...defaultProducts];
+    let cart = JSON.parse(localStorage.getItem("sakib_cart")) || [];
+    let orders = [];
 
-function setNotice(msg) {
-document.getElementById("statusNotice").textContent = msg;
-}
+    function setNotice(msg) {
+      document.getElementById("statusNotice").textContent = msg;
+    }
 
-function saveCart() {
-localStorage.setItem("sakib_cart", JSON.stringify(cart));
-updateCounts();
-}
+    function saveCart() {
+      localStorage.setItem("sakib_cart", JSON.stringify(cart));
+      updateCounts();
+    }
 
-function updateCounts() {
-document.getElementById("cartCount").textContent = cart.reduce((s, i) => s + i.qty, 0);
-document.getElementById("orderCount").textContent = orders.length;
-}
+    function updateCounts() {
+      document.getElementById("cartCount").textContent = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("orderCount").textContent = orders.length;
+    }
 
-window.showTab = function(tab) {
-["shop", "cart", "orders", "admin"].forEach(t => {
-document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
-});
-if (tab === "cart") renderCart();
-if (tab === "orders") loadAndRenderOrders();
-};
+    window.showTab = function(tab) {
+      ["shop", "cart", "orders", "admin"].forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+      });
+      if (tab === "cart") renderCart();
+      if (tab === "orders") loadAndRenderOrders();
+    };
 
-window.renderProducts = function() {
-const q = document.getElementById("searchInput").value.trim().toLowerCase();
-const cat = document.getElementById("categoryFilter").value;
-const filtered = products.filter(p =>
-(cat === "all" || p.category === cat) &&
-(!q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q))
-);
-document.getElementById("productGrid").innerHTML = filtered.map(p => &lt;div class="card"&gt; &lt;div&gt; &lt;span class="badge"&gt;${p.category}</span>
-<h3 style="margin-top:8px; font-size:1rem;">${p.name}&lt;/h3&gt; &lt;/div&gt; &lt;div&gt; &lt;p class="price"&gt;৳${p.price}</p>
-<button class="btn btn-primary" style="width:100%; margin-top:8px;" onclick="addToCart('${p.id}')"&gt;কার্টে যোগ করুন&lt;/button&gt; &lt;/div&gt; &lt;/div&gt;).join("") || "<p>কোনো পণ্য পাওয়া যায়নি।</p>";
-};
+    window.renderProducts = function() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const cat = document.getElementById("categoryFilter").value;
+      const filtered = products.filter(p =>
+        (cat === "all" || p.category === cat) &&
+        (!q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q))
+      );
+      document.getElementById("productGrid").innerHTML = filtered.map(p => `
+        <div class="card">
+          <div>
+            <span class="badge">${p.category}</span>
+            <h3 style="margin-top:8px; font-size:1rem;">${p.name}</h3>
+          </div>
+          <div>
+            <p class="price">৳${p.price}</p>
+            <button class="btn btn-primary" style="width:100%; margin-top:8px;" onclick="addToCart('${p.id}')">কার্টে যোগ করুন</button>
+          </div>
+        </div>
+      `).join("") || "<p>কোনো পণ্য পাওয়া যায়নি।</p>";
+    };
 
-window.addToCart = function(id) {
-const item = cart.find(c => c.id === id);
-if (item) item.qty += 1;
-else {
-const p = products.find(pr => String(pr.id) === String(id));
-if (!p) return;
-cart.push({ id: p.id, name: p.name, price: p.price, qty: 1 });
-}
-saveCart();
-};
+    window.addToCart = function(id) {
+      const item = cart.find(c => c.id === id);
+      if (item) item.qty += 1;
+      else {
+        const p = products.find(pr => String(pr.id) === String(id));
+        if (!p) return;
+        cart.push({ id: p.id, name: p.name, price: p.price, qty: 1 });
+      }
+      saveCart();
+    };
 
-window.changeQty = function(id, delta) {
-const item = cart.find(c => String(c.id) === String(id));
-if (!item) return;
-item.qty += delta;
-if (item.qty <= 0) cart = cart.filter(c => String(c.id) !== String(id));
-saveCart();
-renderCart();
-};
+    window.changeQty = function(id, delta) {
+      const item = cart.find(c => String(c.id) === String(id));
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(c => String(c.id) !== String(id));
+      saveCart();
+      renderCart();
+    };
 
-function renderCart() {
-const box = document.getElementById("cartItems");
-if (!cart.length) {
-box.innerHTML = "<p>কার্ট খালি আছে।</p>";
-document.getElementById("cartTotal").textContent = "0";
-return;
-}
-box.innerHTML = cart.map(i => &lt;div class="cart-item"&gt; &lt;div&gt;&lt;strong&gt;${i.name}</strong> — ৳${i.price} × ${i.qty}</div>
-<div>
-<button class="btn btn-outline" onclick="changeQty('${i.id}', -1)"&gt;-&lt;/button&gt; &lt;button class="btn btn-outline" onclick="changeQty('${i.id}', 1)">+</button>
-</div>
-</div>
-`).join("");
-document.getElementById("cartTotal").textContent = cart.reduce((s, i) => s + i.price * i.qty, 0);
-}
+    function renderCart() {
+      const box = document.getElementById("cartItems");
+      if (!cart.length) {
+        box.innerHTML = "<p>কার্ট খালি আছে।</p>";
+        document.getElementById("cartTotal").textContent = "0";
+        return;
+      }
+      box.innerHTML = cart.map(i => `
+        <div class="cart-item">
+          <div><strong>${i.name}</strong> — ৳${i.price} × ${i.qty}</div>
+          <div>
+            <button class="btn btn-outline" onclick="changeQty('${i.id}', -1)">-</button>
+            <button class="btn btn-outline" onclick="changeQty('${i.id}', 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+      document.getElementById("cartTotal").textContent = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    }
 
-async function loadProducts() {
-try {
-const snap = await getDocs(collection(db, "products"));
-if (!snap.empty) {
-products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-setNotice("Firestore থেকে লাইভ পণ্য লোড হয়েছে।");
-} else {
-products = [...defaultProducts];
-setNotice("Firestore যুক্ত আছে। অ্যাডমিন থেকে নতুন পণ্য যোগ করলে লাইভ ডাটাবেসে সেভ হবে।");
-}
-} catch (err) {
-console.error(err);
-setNotice("Firestore লোড করতে সমস্যা হয়েছে—Rules বা কনফিগ পরীক্ষা করুন।");
-}
-window.renderProducts();
-}
+    async function loadProducts() {
+      try {
+        const snap = await getDocs(collection(db, "products"));
+        if (!snap.empty) {
+          products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          setNotice("Firestore থেকে লাইভ পণ্য লোড হয়েছে।");
+        } else {
+          products = [...defaultProducts];
+          setNotice("Firestore যুক্ত আছে। ডেমো পণ্য দেখানো হচ্ছে; অ্যাডমিন থেকে নতুন পণ্য যোগ করলে লাইভ ডাটাবেসে সেভ হবে।");
+        }
+      } catch (err) {
+        console.error(err);
+        products = [...defaultProducts];
+        setNotice("Firestore লোড করতে সমস্যা হয়েছে—ডেমো পণ্য দেখানো হচ্ছে (Rules বা কনফিগ যাচাই করুন)।");
+      } finally {
+        window.renderProducts();
+      }
+    }
 
-window.placeOrder = async function(e) {
-e.preventDefault();
-if (!cart.length) return alert("আগে কার্টে পণ্য যোগ করুন।");
-const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-const orderCode = "ORD-" + Date.now().toString().slice(-4);
-try {
-await addDoc(collection(db, "orders"), {
-orderCode,
-name: document.getElementById("custName").value.trim(),
-phone: document.getElementById("custPhone").value.trim(),
-address: document.getElementById("custAddress").value.trim(),
-items: cart,
-total,
-status: "Pending",
-createdAt: serverTimestamp()
-});
-cart = [];
-saveCart();
-e.target.reset();
-setNotice(অর্ডার (${orderCode}) Firestore-এ সফলভাবে সেভ হয়েছে!`);
-window.showTab("orders");
-} catch (err) {
-console.error(err);
-alert("অর্ডার সেভ করা যায়নি।");
-}
-};
+    window.placeOrder = async function(e) {
+      e.preventDefault();
+      if (!cart.length) return alert("আগে কার্টে পণ্য যোগ করুন।");
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const orderCode = "ORD-" + Date.now().toString().slice(-4);
+      try {
+        await addDoc(collection(db, "orders"), {
+          orderCode,
+          name: document.getElementById("custName").value.trim(),
+          phone: document.getElementById("custPhone").value.trim(),
+          address: document.getElementById("custAddress").value.trim(),
+          items: cart,
+          total,
+          status: "Pending",
+          createdAt: serverTimestamp()
+        });
+        cart = [];
+        saveCart();
+        e.target.reset();
+        setNotice(`অর্ডার (${orderCode}) Firestore-এ সফলভাবে সেভ হয়েছে!`);
+        window.showTab("orders");
+      } catch (err) {
+        console.error(err);
+        alert("অর্ডার সেভ করা যায়নি।");
+      }
+    };
 
-async function loadAndRenderOrders() {
-const box = document.getElementById("ordersList");
-box.innerHTML = "<p>অর্ডার লোড হচ্ছে...</p>";
-try {
-const snap = await getDocs(collection(db, "orders"));
-orders = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
-updateCounts();
-box.innerHTML = orders.length ? orders.map(o => &lt;div class="order-row"&gt; &lt;div&gt; &lt;strong&gt;${o.orderCode || o.docId}</strong> — ${o.name} (${o.phone})<br/>
-<small>${o.address} | মোট: ৳${o.total}</small>
-</div>
-<div>
-<select onchange="updateOrderStatus('${o.docId}', this.value)"&gt; &lt;option value="Pending" ${o.status === "Pending" ? "selected" : ""}>Pending</option>
-<option value="Confirmed" ${o.status === "Confirmed" ? "selected" : ""}&gt;Confirmed&lt;/option&gt; &lt;option value="Delivered" ${o.status === "Delivered" ? "selected" : ""}>Delivered</option>
-</select>
-</div>
-</div>
-`).join("") : "<p>এখনো কোনো অর্ডার নেই।</p>";
-} catch (err) {
-console.error(err);
-box.innerHTML = "<p>অর্ডার লোড করা যায়নি।</p>";
-}
-}
+    async function loadAndRenderOrders() {
+      const box = document.getElementById("ordersList");
+      box.innerHTML = "<p>অর্ডার লোড হচ্ছে...</p>";
+      try {
+        const snap = await getDocs(collection(db, "orders"));
+        orders = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
+        updateCounts();
+        box.innerHTML = orders.length ? orders.map(o => `
+          <div class="order-row">
+            <div>
+              <strong>${o.orderCode || o.docId}</strong> — ${o.name} (${o.phone})<br/>
+              <small>${o.address} | মোট: ৳${o.total}</small>
+            </div>
+            <div>
+              <select onchange="updateOrderStatus('${o.docId}', this.value)">
+                <option value="Pending" ${o.status === "Pending" ? "selected" : ""}>Pending</option>
+                <option value="Confirmed" ${o.status === "Confirmed" ? "selected" : ""}>Confirmed</option>
+                <option value="Delivered" ${o.status === "Delivered" ? "selected" : ""}>Delivered</option>
+              </select>
+            </div>
+          </div>
+        `).join("") : "<p>এখনো কোনো অর্ডার নেই।</p>";
+      } catch (err) {
+        console.error(err);
+        box.innerHTML = "<p>অর্ডার লোড করা যায়নি।</p>";
+      }
+    }
 
-window.updateOrderStatus = async function(docId, status) {
-try {
-await updateDoc(doc(db, "orders", docId), { status });
-setNotice(অর্ডার স্ট্যাটাস আপডেট হয়ে "${status}" হয়েছে।`);
-} catch (err) {
-console.error(err);
-alert("স্ট্যাটাস আপডেট করা যায়নি।");
-}
-};
+    window.updateOrderStatus = async function(docId, status) {
+      try {
+        await updateDoc(doc(db, "orders", docId), { status });
+        setNotice(`অর্ডার স্ট্যাটাস আপডেট হয়ে "${status}" হয়েছে।`);
+      } catch (err) {
+        console.error(err);
+        alert("স্ট্যাটাস আপডেট করা যায়নি।");
+      }
+    };
 
-window.addProduct = async function(e) {
-e.preventDefault();
-const newProd = {
-name: document.getElementById("pName").value.trim(),
-price: Number(document.getElementById("pPrice").value),
-category: document.getElementById("pCat").value,
-createdAt: serverTimestamp()
-};
-try {
-await addDoc(collection(db, "products"), newProd);
-e.target.reset();
-await loadProducts();
-setNotice("নতুন পণ্য Firestore-এ সেভ হয়েছে।");
-window.showTab("shop");
-} catch (err) {
-console.error(err);
-alert("পণ্য সেভ করা যায়নি।");
-}
-};
+    window.addProduct = async function(e) {
+      e.preventDefault();
+      const newProd = {
+        name: document.getElementById("pName").value.trim(),
+        price: Number(document.getElementById("pPrice").value),
+        category: document.getElementById("pCat").value,
+        createdAt: serverTimestamp()
+      };
+      try {
+        await addDoc(collection(db, "products"), newProd);
+        e.target.reset();
+        await loadProducts();
+        setNotice("নতুন পণ্য Firestore-এ সেভ হয়েছে।");
+        window.showTab("shop");
+      } catch (err) {
+        console.error(err);
+        alert("পণ্য সেভ করা যায়নি।");
+      }
+    };
 
-updateCounts();
-loadProducts();
-</script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch((err) => {
+          console.error("Service Worker registration failed:", err);
+        });
+      });
+    }
+
+    updateCounts();
+    loadProducts();
+  </script>
 </body>
 </html>
-
