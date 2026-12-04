@@ -1,552 +1,145 @@
-<!DOCTYPE html>
-<html lang="bn">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f766e" />
-  <link rel="manifest" href="manifest.json" />
-  <title>সাকিব স্টোর - অনলাইন মুদি দোকান</title>
-  <style>
-    :root {
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --accent: #facc15;
-      --bg: #f3f7f6;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 84px; }
-    .hidden { display: none !important; }
-
-    /* Top Install Strip */
-    .install-strip {
-      background: #0f766e; color: #fff; padding: 10px 14px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    }
-    .install-strip-left { display: flex; align-items: center; gap: 10px; font-size: 0.82rem; line-height: 1.35; }
-    .install-btn {
-      background: var(--accent); color: #1e293b; border: none; border-radius: 999px;
-      padding: 7px 14px; font-weight: 700; font-size: 0.8rem; cursor: pointer; white-space: nowrap;
-    }
-    .close-strip { background: none; border: none; color: #fff; font-size: 1.1rem; cursor: pointer; padding: 2px 6px; }
-
-    /* Brand Header */
-    .store-header {
-      background: #fff; padding: 12px 16px; display: flex; align-items: center;
-      justify-content: space-between; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20;
-    }
-    .brand-wrap { display: flex; align-items: center; gap: 12px; }
-    .logo-circle {
-      width: 48px; height: 48px; border-radius: 50%; overflow: hidden;
-      background: #10b981; display: flex; align-items: center; justify-content: center;
-      color: #fff; font-size: 1.4rem; flex-shrink: 0; border: 2px solid #d1fae5;
-    }
-    .logo-circle img { width: 100%; height: 100%; object-fit: cover; }
-    .brand-wrap h1 { font-size: 1.2rem; color: #0f172a; }
-    .brand-wrap p { font-size: 0.78rem; color: var(--muted); }
-    .cart-fab {
-      position: relative; width: 46px; height: 46px; border-radius: 14px;
-      background: #059669; color: #fff; border: none; font-size: 1.25rem; cursor: pointer;
-    }
-    .fab-badge {
-      position: absolute; top: -5px; right: -5px; background: #f59e0b; color: #fff;
-      font-size: 0.72rem; font-weight: 700; min-width: 20px; height: 20px; border-radius: 999px;
-      display: flex; align-items: center; justify-content: center; padding: 0 5px;
-    }
-
-    .container { max-width: 920px; margin: 14px auto; padding: 0 14px; }
-
-    /* Search & Offer Hero */
-    .search-box {
-      background: #fff; border: 1px solid var(--border); border-radius: 14px;
-      padding: 11px 14px; display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    }
-    .search-box input { border: none; outline: none; width: 100%; font-size: 0.95rem; background: transparent; }
-
-    .offer-hero {
-      background: linear-gradient(135deg, #059669, #0f766e); color: #fff;
-      border-radius: 20px; padding: 20px 18px; margin-bottom: 16px;
-      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.18);
-    }
-    .offer-pill {
-      display: inline-block; background: var(--accent); color: #1e293b;
-      font-weight: 700; font-size: 0.78rem; padding: 5px 12px; border-radius: 999px; margin-bottom: 10px;
-    }
-    .offer-hero h2 { font-size: 1.45rem; line-height: 1.35; margin-bottom: 8px; }
-    .offer-hero p { font-size: 0.88rem; opacity: 0.94; line-height: 1.45; }
-
-    /* Category Pills */
-    .cat-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; }
-    .pill-btn {
-      border: 1px solid var(--border); background: #fff; color: var(--text);
-      padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: 0.85rem;
-      cursor: pointer; white-space: nowrap;
-    }
-    .pill-btn.active { background: #059669; color: #fff; border-color: #059669; }
-
-    .section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
-    .section-head h3 { font-size: 1.15rem; }
-    .section-head span { font-size: 0.85rem; color: var(--muted); }
-
-    /* Products */
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    }
-    .p-img { width: 100%; height: 105px; object-fit: cover; border-radius: 10px; background: #ecfdf5; }
-    .badge { display: inline-block; font-size: 0.72rem; background: #d1fae5; color: #065f46; padding: 3px 8px; border-radius: 999px; width: fit-content; font-weight: 600; }
-    .price { font-size: 1.05rem; font-weight: 700; color: #059669; }
-    .btn { border: none; border-radius: 10px; padding: 9px 12px; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
-    .btn-green { background: #059669; color: #fff; width: 100%; }
-    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
-
-    /* Track & Admin Panels */
-    .panel-card {
-      background: #fff; border: 1px solid var(--border); border-radius: 20px;
-      padding: 18px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-    }
-    .track-input {
-      width: 100%; padding: 12px 14px; border: 1.5px solid #cbd5e1;
-      border-radius: 12px; font-size: 0.95rem; margin: 12px 0;
-    }
-    .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
-    .stat-box {
-      background: #fff; border: 1px solid var(--border); border-radius: 16px;
-      padding: 16px; text-align: left;
-    }
-    .stat-box small { color: var(--muted); font-size: 0.85rem; }
-    .stat-box strong { display: block; font-size: 1.65rem; color: #059669; margin-top: 4px; }
-    .admin-top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .live-chip { background: #dcfce7; color: #166534; font-weight: 700; font-size: 0.78rem; padding: 6px 10px; border-radius: 12px; text-align: center; }
-    .pin-box {
-      background: #f8fafc; border-radius: 12px; padding: 12px; margin-top: 14px;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    }
-    .unlock-btn { background: #059669; color: #fff; border: none; border-radius: 10px; padding: 10px 14px; font-weight: 700; cursor: pointer; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 12px; }
-    .form-grid input, .form-grid select { padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.9rem; width: 100%; background: #fff; }
-    .list-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); gap: 8px; flex-wrap: wrap; }
-    .status-msg { font-size: 0.8rem; color: var(--muted); margin-bottom: 10px; }
-
-    /* Bottom Nav */
-    .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
-      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr);
-      padding: 8px 4px; z-index: 25;
-    }
-    .nav-item {
-      background: none; border: none; display: flex; flex-direction: column;
-      align-items: center; gap: 3px; font-size: 0.78rem; font-weight: 600;
-      color: #475569; cursor: pointer; padding: 4px; border-radius: 10px;
-    }
-    .nav-item.active { background: #ecfdf5; color: #059669; }
-    .nav-item span.ico { font-size: 1.15rem; }
-  </style>
-</head>
-<body>
-  <!-- Install Banner -->
-  <div id="installStrip" class="install-strip">
-    <div class="install-strip-left">
-      <span>📱</span>
-      <span>ফোনে অ্যাপ হিসেবে ব্যবহার করতে <b>"Add to Home Screen"</b> বা ইনস্টল করুন</span>
-    </div>
-    <button id="installBtn" class="install-btn" type="button" onclick="triggerInstall()">অ্যাপ ইনস্টল</button>
-    <button class="close-strip" type="button" onclick="document.getElementById('installStrip').classList.add('hidden')">✕</button>
-  </div>
-
-  <!-- Header -->
-  <header class="store-header">
-    <div class="brand-wrap">
-      <div class="logo-circle">
-        <img src="icon-192.jpg" alt="সাকিব স্টোর" onerror="this.style.display='none'; this.parentNode.textContent='🛒';" />
-      </div>
-      <div>
-        <h1>সাকিব স্টোর</h1>
-        <p>তাজা পণ্য • দ্রুত হোম ডেলিভারি</p>
-      </div>
-    </div>
-    <button class="cart-fab" type="button" onclick="switchTab('cart')" aria-label="কার্ট">
-      🛍️
-      <span id="cartBadge" class="fab-badge">0</span>
-    </button>
-  </header>
-
-  <main class="container">
-    <p id="dbStatus" class="status-msg">Firestore ডাটাবেসের সাথে যুক্ত হচ্ছে...</p>
-
-    <!-- ১. দোকান ট্যাব -->
-    <section id="tab-shop">
-      <div class="search-box">
-        <span>🔍</span>
-        <input id="searchInput" type="search" placeholder="পণ্য খুঁজুন... যেমন: চাল / Rice" oninput="renderProducts()" />
-      </div>
-
-      <div class="offer-hero">
-        <span class="offer-pill">🔥 আজকের বিশেষ অফার</span>
-        <h2>মাসের বাজার এখন হাতের মুঠোয়, সেরা দামে খাঁটি পণ্য!</h2>
-        <p>৳১,০০০ বা তার বেশি অর্ডারে ফ্রি হোম ডেলিভারি। ক্যাশ অন ডেলিভারি ও বিকাশ/নগদ সুবিধা।</p>
-      </div>
-
-      <div id="catPills" class="cat-pills"></div>
-
-      <div class="section-head">
-        <h3>সকল মুদি পণ্য</h3>
-        <span id="prodCountLabel">০টি পণ্য পাওয়া গেছে</span>
-      </div>
-
-      <div id="productGrid" class="grid"></div>
-    </section>
-
-    <!-- ২. অর্ডার ট্র্যাক ট্যাব -->
-    <section id="tab-orders" class="hidden">
-      <div class="panel-card">
-        <h2 style="font-size:1.35rem; line-height:1.3;">🚚 আপনার অর্ডার ট্র্যাক করুন</h2>
-        <p style="color:var(--muted); font-size:0.9rem; margin-top:6px;">
-          অর্ডার আইডি (যেমন: <b>ORD-1001</b>) অথবা আপনার মোবাইল নম্বর লিখে খুঁজুন।
-        </p>
-        <input id="trackQuery" class="track-input" type="text" placeholder="মোবাইল নম্বর (017...) বা অর্ডার আইডি" oninput="renderOrders()" />
-        <button class="btn btn-green" type="button" onclick="loadAndRenderOrders()">অর্ডার খুঁজুন</button>
-      </div>
-
-      <h3 style="margin-bottom:10px;">সাম্প্রতিক অর্ডারসমূহ (<span id="recentCount">0</span>টি)</h3>
-      <div id="ordersList"></div>
-    </section>
-
-    <!-- ৩. অ্যাডমিন ট্যাব -->
-    <section id="tab-admin" class="hidden">
-      <div class="panel-card">
-        <div class="admin-top-row">
-          <div>
-            <h2 style="font-size:1.3rem;">⚙️ দোকানদার অ্যাডমিন প্যানেল</h2>
-            <p style="color:var(--muted); font-size:0.88rem; margin-top:6px; line-height:1.45;">
-              নতুন পণ্য যোগ করুন, দাম/স্টক পরিবর্তন করুন এবং কাস্টমারের অর্ডার স্ট্যাটাস আপডেট করুন।
-            </p>
-          </div>
-          <span class="live-chip">লাইভ<br/>মোড</span>
-        </div>
-
-        <div class="pin-box">
-          <span style="font-size:0.88rem; color:#334155;">অ্যাডমিন পিন লক (<b>1234</b>):</span>
-          <button id="unlockBtn" class="unlock-btn" type="button" onclick="toggleAdminLock()">🔒 আনলক করুন</button>
-        </div>
-
-        <div id="adminControls" class="hidden">
-          <form onsubmit="addProduct(event)" class="form-grid">
-            <input id="pName" type="text" placeholder="পণ্যের নাম *" required />
-            <input id="pPrice" type="number" placeholder="দাম (৳) *" min="1" required />
-            <input id="pUnit" type="text" placeholder="পরিমাণ (যেমন: ১ কেজি)" value="১ কেজি" />
-            <select id="pCat">
-              <option value="চাল ও ডাল">চাল ও ডাল</option>
-              <option value="তেল ও ঘি">তেল ও ঘি</option>
-              <option value="আটা ও ময়দা">আটা ও ময়দা</option>
-              <option value="মসলা">মসলা</option>
-              <option value="নিত্যপণ্য">নিত্যপণ্য</option>
-            </select>
-            <input id="pImg" type="url" placeholder="ছবির লিংক (ঐচ্ছিক)" />
-            <button class="btn btn-green" type="submit">পণ্য যোগ করুন</button>
-          </form>
-        </div>
-      </div>
-
-      <div class="stats-row">
-        <div class="stat-box">
-          <small>মোট পণ্য</small>
-          <strong id="statProducts">0টি</strong>
-        </div>
-        <div class="stat-box">
-          <small>মোট অর্ডার</small>
-          <strong id="statOrders">0টি</strong>
-        </div>
-      </div>
-    </section>
-
-    <!-- ৪. কার্ট ও চেকআউট ট্যাব -->
-    <section id="tab-cart" class="hidden">
-      <div class="panel-card">
-        <h2 style="margin-bottom:10px;">🛒 আপনার কার্ট</h2>
-        <div id="cartItems"></div>
-        <p style="margin-top:12px; font-weight:700;">মোট টাকা: ৳<span id="cartTotal">0</span></p>
-        <form onsubmit="placeOrder(event)" class="form-grid">
-          <input id="custName" type="text" placeholder="আপনার নাম *" required />
-          <input id="custPhone" type="tel" placeholder="মোবাইল নম্বর (017...) *" required />
-          <input id="custAddress" type="text" placeholder="ডেলিভারির ঠিকানা *" required />
-          <button class="btn btn-green" type="submit">অর্ডার নিশ্চিত করুন</button>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <nav class="bottom-nav">
-    <button id="nav-shop" class="nav-item active" type="button" onclick="switchTab('shop')">
-      <span class="ico">🏪</span><span>দোকান</span>
-    </button>
-    <button id="nav-orders" class="nav-item" type="button" onclick="switchTab('orders')">
-      <span class="ico">🚚</span><span>অর্ডার ট্র্যাক</span>
-    </button>
-    <button id="nav-admin" class="nav-item" type="button" onclick="switchTab('admin')">
-      <span class="ico">⚙️</span><span>অ্যাডমিন</span>
-    </button>
-    <button id="nav-cart" class="nav-item" type="button" onclick="switchTab('cart')">
-      <span class="ico">🚀</span><span>কার্ট</span>
-    </button>
-  </nav>
-
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
-    import { getFirestore, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyBQC9J0ZK8Ey1XebXWssBQPGLA79N9AQwk",
-      authDomain: "sakib-store5.firebaseapp.com",
-      projectId: "sakib-store5",
-      storageBucket: "sakib-store5.firebasestorage.app",
-      messagingSenderId: "231183241434",
-      appId: "1:231183241434:web:5b6d5f8861b7c0f54a15e3",
-      measurementId: "G-WWPNBP78P6"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-
-    const CATEGORIES = ["সব", "চাল ও ডাল", "তেল ও ঘি", "আটা ও ময়দা", "মসলা", "নিত্যপণ্য"];
-    let activeCat = "সব";
-    let products = [];
-    let orders = [];
-    let cart = JSON.parse(localStorage.getItem("sakib_cart_v2")) || [];
-    let adminUnlocked = false;
-    let deferredInstallPrompt = null;
-
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-    });
-
-    window.triggerInstall = async function() {
-      if (deferredInstallPrompt) {
-        deferredInstallPrompt.prompt();
-        await deferredInstallPrompt.userChoice;
-        deferredInstallPrompt = null;
-      } else {
-        alert('ব্রাউজারের মেনু (⋮) থেকে "Add to Home Screen" বা "Install app" সিলেক্ট করুন।');
-      }
-    };
-
-    function renderCategoryPills() {
-      document.getElementById("catPills").innerHTML = CATEGORIES.map(c =>
-        `<button type="button" class="pill-btn ${activeCat === c ? "active" : ""}" onclick="selectCat('${c}')">${c}</button>`
-      ).join("");
-    }
-
-    window.selectCat = function(c) {
-      activeCat = c;
-      renderCategoryPills();
-      renderProducts();
-    };
-
-    function updateBadges() {
-      const count = cart.reduce((s, i) => s + i.qty, 0);
-      document.getElementById("cartBadge").textContent = count;
-      document.getElementById("statProducts").textContent = products.length + "টি";
-      document.getElementById("statOrders").textContent = orders.length + "টি";
-      document.getElementById("recentCount").textContent = orders.length;
-    }
-
-    window.switchTab = function(tab) {
-      ["shop", "orders", "admin", "cart"].forEach(t => {
-        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
-        document.getElementById("nav-" + t).classList.toggle("active", t === tab);
-      });
-      if (tab === "cart") renderCart();
-      if (tab === "orders") loadAndRenderOrders();
-      if (tab === "admin") loadAndRenderOrders();
-      window.scrollTo(0, 0);
-    };
-
-    window.renderProducts = function() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const filtered = products.filter(p =>
-        (activeCat === "সব" || p.category === activeCat) &&
-        (!q || (p.name || "").toLowerCase().includes(q) || (p.category || "").toLowerCase().includes(q))
-      );
-      document.getElementById("prodCountLabel").textContent = filtered.length + "টি পণ্য পাওয়া গেছে";
-      document.getElementById("productGrid").innerHTML = filtered.map(p => `
-        <div class="card">
-          <div>
-            ${p.image ? `<img class="p-img" src="${p.image}" alt="${p.name}" onerror="this.style.display='none'" />` : ""}
-            <span class="badge" style="margin-top:6px;">${p.category || "নিত্যপণ্য"}</span>
-            <h4 style="margin-top:6px; font-size:0.98rem;">${p.name}</h4>
-            <small style="color:var(--muted);">${p.unit || "১ কেজি"}</small>
-          </div>
-          <div>
-            <p class="price">৳${p.price}</p>
-            <button class="btn btn-green" style="margin-top:6px;" onclick="addToCart('${p.id}')">কার্টে যোগ করুন</button>
-          </div>
-        </div>
-      `).join("") || "<p>কোনো পণ্য পাওয়া যায়নি। অ্যাডমিন ট্যাব থেকে পণ্য যোগ করুন।</p>";
-    };
-
-    window.addToCart = function(id) {
-      const p = products.find(pr => String(pr.id) === String(id));
-      if (!p) return;
-      const ex = cart.find(i => String(i.id) === String(id));
-      if (ex) ex.qty += 1;
-      else cart.push({ id: p.id, name: p.name, price: Number(p.price), qty: 1 });
-      localStorage.setItem("sakib_cart_v2", JSON.stringify(cart));
-      updateBadges();
-    };
-
-    window.changeQty = function(id, delta) {
-      const ex = cart.find(i => String(i.id) === String(id));
-      if (!ex) return;
-      ex.qty += delta;
-      if (ex.qty <= 0) cart = cart.filter(i => String(i.id) !== String(id));
-      localStorage.setItem("sakib_cart_v2", JSON.stringify(cart));
-      updateBadges();
-      renderCart();
-    };
-
-    function renderCart() {
-      const box = document.getElementById("cartItems");
-      if (!cart.length) {
-        box.innerHTML = "<p>কার্ট খালি আছে।</p>";
-        document.getElementById("cartTotal").textContent = "0";
-        return;
-      }
-      box.innerHTML = cart.map(i => `
-        <div class="list-row">
-          <div><strong>${i.name}</strong> — ৳${i.price} × ${i.qty}</div>
-          <div style="display:flex; gap:6px;">
-            <button type="button" class="btn btn-outline" onclick="changeQty('${i.id}', -1)">-</button>
-            <button type="button" class="btn btn-outline" onclick="changeQty('${i.id}', 1)">+</button>
-          </div>
-        </div>
-      `).join("");
-      document.getElementById("cartTotal").textContent = cart.reduce((s, i) => s + i.price * i.qty, 0);
-    }
-
-    async function loadProducts() {
-      try {
-        const snap = await getDocs(collection(db, "products"));
-        products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        document.getElementById("dbStatus").textContent = "Firestore থেকে লাইভ পণ্য সংযুক্ত।";
-      } catch (e) {
-        console.error(e);
-        document.getElementById("dbStatus").textContent = "Firestore লোড করতে সমস্যা হয়েছে।";
-      }
-      updateBadges();
-      renderProducts();
-    }
-
-    window.placeOrder = async function(e) {
-      e.preventDefault();
-      if (!cart.length) return alert("আগে কার্টে পণ্য যোগ করুন।");
-      const orderCode = "ORD-" + Math.floor(1000 + Math.random() * 9000);
-      try {
-        await addDoc(collection(db, "orders"), {
-          orderCode,
-          name: document.getElementById("custName").value.trim(),
-          phone: document.getElementById("custPhone").value.trim(),
-          address: document.getElementById("custAddress").value.trim(),
-          items: cart,
-          total: cart.reduce((s, i) => s + i.price * i.qty, 0),
-          status: "Pending",
-          createdAt: serverTimestamp()
-        });
-        cart = [];
-        localStorage.setItem("sakib_cart_v2", JSON.stringify(cart));
-        e.target.reset();
-        updateBadges();
-        switchTab("orders");
-      } catch (err) {
-        console.error(err);
-        alert("অর্ডার সেভ করা যায়নি।");
-      }
-    };
-
-    window.renderOrders = function() {
-      const q = (document.getElementById("trackQuery")?.value || "").trim().toLowerCase();
-      const list = orders.filter(o =>
-        !q ||
-        String(o.orderCode || "").toLowerCase().includes(q) ||
-        String(o.phone || "").toLowerCase().includes(q)
-      );
-      document.getElementById("ordersList").innerHTML = list.length ? list.map(o => `
-        <div class="panel-card" style="padding:14px;">
-          <div class="list-row" style="border:none; padding:0;">
-            <div>
-              <strong>${o.orderCode || "ORD"}</strong> — ${o.name || ""} (${o.phone || ""})<br/>
-              <small style="color:var(--muted);">${o.address || ""} | মোট: ৳${o.total || 0}</small>
-            </div>
-            <span class="badge">${o.status || "Pending"}</span>
-          </div>
-        </div>
-      `).join("") : "<p style='color:var(--muted);'>কোনো অর্ডার পাওয়া যায়নি।</p>";
-    };
-
-    window.loadAndRenderOrders = async function() {
-      try {
-        const snap = await getDocs(collection(db, "orders"));
-        orders = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
-      } catch (e) {
-        console.error(e);
-      }
-      updateBadges();
-      renderOrders();
-    };
-
-    window.toggleAdminLock = function() {
-      if (adminUnlocked) {
-        adminUnlocked = false;
-        document.getElementById("adminControls").classList.add("hidden");
-        document.getElementById("unlockBtn").textContent = "🔒 আনলক করুন";
-        return;
-      }
-      const pin = prompt("অ্যাডমিন পিন দিন (1234):");
-      if (pin === "1234") {
-        adminUnlocked = true;
-        document.getElementById("adminControls").classList.remove("hidden");
-        document.getElementById("unlockBtn").textContent = "🔓 আনলক আছে";
-      } else if (pin !== null) {
-        alert("ভুল পিন!");
-      }
-    };
-
-    window.addProduct = async function(e) {
-      e.preventDefault();
-      if (!adminUnlocked) return alert("আগে অ্যাডমিন পিন আনলক করুন।");
-      try {
-        await addDoc(collection(db, "products"), {
-          name: document.getElementById("pName").value.trim(),
-          price: Number(document.getElementById("pPrice").value),
-          unit: document.getElementById("pUnit").value.trim() || "১ কেজি",
-          category: document.getElementById("pCat").value,
-          image: document.getElementById("pImg").value.trim(),
-          createdAt: serverTimestamp()
-        });
-        e.target.reset();
-        await loadProducts();
-        switchTab("shop");
-      } catch (err) {
-        console.error(err);
-        alert("পণ্য যোগ করা যায়নি।");
-      }
-    };
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(err => console.error("SW:", err));
-      });
-    }
-
-    renderCategoryPills();
-    loadProducts();
-    loadAndRenderOrders();
-  </script>
-</body>
-</html>
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>সাকিব স্টোর</title><meta name="theme-color" content="#1e2a78"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.jpg"><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:'Hind Siliguri',sans-serif;background:#f4f7f5;color:#1a2e24;padding-bottom:84px;max-width:520px;margin:auto}
+button,input,select,textarea{font:inherit}input,select,textarea{width:100%;padding:12px;border:2px solid #cfe3f5;border-radius:16px;background:#e9f5ee;margin-bottom:8px}
+.ib{background:#1a7a43;color:#fff;padding:10px;display:flex;gap:8px;align-items:center;font-size:13px}.ib button{border:0;border-radius:20px;padding:7px 12px;font-weight:700;cursor:pointer}.ib .y{background:#fbbf24;margin-left:auto}.ib .x{background:none;color:#fff;font-size:18px}
+.hd{background:linear-gradient(135deg,#1e2a78,#2e7d32);color:#fff;border-radius:0 0 28px 28px;display:flex;align-items:center;justify-content:space-between;padding:14px;min-height:76px;background-size:cover;background-position:center}.hd.big{min-height:230px;align-items:flex-start}.hd h1{font-size:22px}
+.ic{width:46px;height:46px;border-radius:14px;border:0;background:#fff3;color:#fff;font-size:22px;cursor:pointer;position:relative}.ic i{position:absolute;top:6px;right:6px;width:10px;height:10px;border-radius:5px;background:#ef4444}
+.mq{background:#1a7a43;color:#fff;overflow:hidden;white-space:nowrap;padding:10px 0}.mq span{display:inline-block;padding-left:100%;animation:mq 22s linear infinite}@keyframes mq{to{transform:translateX(-100%)}}
+main{padding:14px}.sr{position:relative}.sr span{position:absolute;right:14px;top:11px}.sr input{border-radius:26px;margin:6px 0 10px}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:8px 0}.pills button{white-space:nowrap;border:2px solid #27ae60;background:#fff;border-radius:26px;padding:8px 18px;font-weight:700;color:#1a7a43;cursor:pointer}.pills .on{background:#27ae60;color:#fff}
+.g3,.g2{display:grid;gap:8px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}.em{grid-column:1/-1;text-align:center;padding:30px;color:#6b8279}
+.c,.cd,.oc{background:#fff;border:2px solid #dcefe3;border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:3px;text-align:center}.cd,.oc{text-align:left;margin-bottom:12px;padding:14px}
+.c img,.ph{width:100%;height:80px;object-fit:cover;border-radius:12px;background:#e9f5ee;display:grid;place-items:center;font-size:30px;color:#27ae60;font-weight:700}.c b{font-size:14px}.c small{color:#6b8279;font-size:12px}.pr{color:#1a7a43;font-weight:700;font-size:17px}
+.b,.b2,.bd{border:0;border-radius:14px;padding:11px;font-weight:700;cursor:pointer;background:#27ae60;color:#fff;width:100%;margin-top:4px}.b2{background:#fff;color:#1a7a43;border:2px solid #27ae60}.bd{background:#ef4444}.b[disabled]{background:#ccc}
+.q{display:flex;align-items:center;justify-content:space-between;background:#e9f5ee;border-radius:12px;margin-top:4px}.q button{width:36px;height:36px;border:0;background:none;font-size:20px;color:#1a7a43;cursor:pointer}
+.cs{display:grid;grid-template-columns:110px 1fr;gap:10px}.cs div.sd button{display:block;width:100%;padding:16px 6px;border:0;border-bottom:1px solid #cfe3d8;background:#e9f5ee;cursor:pointer;font-weight:600}.cs .on{background:#fff!important;color:#1a7a43;border-left:4px solid #27ae60}
+h2.t{text-align:center;color:#1a7a43;margin:6px 0 14px}.r{display:flex;justify-content:space-between;gap:8px;align-items:center}.tg{display:inline-block;background:#fee2e2;color:#991b1b;border-radius:10px;padding:1px 8px;font-size:11px;font-weight:700}
+.st{display:inline-block;border-radius:14px;padding:3px 10px;font-weight:700;font-size:13px;background:#ecfdf5;color:#065f46}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:#fff;display:flex;justify-content:space-around;padding:6px 2px;box-shadow:0 -2px 10px #0002;z-index:6;border-top:2px solid #dcefe3}nav.ad{background:#1a7a43}nav.ad a{color:#fffc}nav.ad .on{color:#1a7a43}
+nav a{display:flex;flex-direction:column;align-items:center;font-size:12px;padding:6px 10px;border-radius:14px;color:#6b8279;cursor:pointer;font-weight:700;position:relative}nav a i{font-style:normal;font-size:24px}nav .on{background:#e9f5ee;color:#1a7a43}nav b{position:absolute;top:0;right:2px;background:#ef4444;color:#fff;border-radius:10px;min-width:18px;font-size:11px;padding:0 4px}
+.mb{position:fixed;inset:0;background:#0008;z-index:9;display:grid;place-items:center;padding:16px}.mb[hidden]{display:none}.md{background:#fff;border-radius:22px;padding:20px;width:100%;max-width:380px;max-height:88vh;overflow:auto}.md h3{margin-bottom:10px;color:#1a7a43}
+.dr{position:fixed;inset:0;z-index:8;background:#0006}.dr div{width:78%;max-width:340px;height:100%;background:#fff}.dr h3{background:linear-gradient(135deg,#1a7a43,#27ae60);color:#fff;padding:26px 16px;display:flex;justify-content:space-between}.dr p{padding:20px;text-align:center;border-bottom:1px solid #e3efe8;font-size:18px;cursor:pointer}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#14342a;color:#fff;padding:10px 18px;border-radius:14px;z-index:20;font-size:14px;max-width:92%}.toast:empty{display:none}
+.cv{height:170px;border-radius:0;position:relative;background-size:cover!important}.cv button{position:absolute;right:10px;bottom:10px;background:#0a3d22;color:#fff;border:0;border-radius:14px;padding:9px 14px;font-weight:700}.av{display:flex;gap:14px;align-items:center;background:#fff;padding:0 14px 14px}.av span{width:100px;height:100px;border-radius:50%;background:#e9f5ee;border:5px solid #fff;margin-top:-30px;display:grid;place-items:center;font-size:56px;cursor:pointer;box-shadow:0 2px 8px #0003}
+.eg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.eg button{font-size:26px;border:0;background:#f1f5f3;border-radius:10px;padding:6px}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cg div{height:60px;border-radius:8px;cursor:pointer;background-size:cover}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.sg div{background:#fff;border:2px solid #dcefe3;border-radius:16px;padding:12px}.sg b{font-size:26px;display:block;color:#1a7a43}
+.fl{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px}.fl button{white-space:nowrap;border:2px solid #cfe3d8;background:#fff;border-radius:24px;padding:9px 18px;font-weight:700;cursor:pointer}.fl .on{background:#27ae60;color:#fff;border-color:#27ae60}
+.chip{display:inline-flex;gap:8px;background:#eee;border-radius:24px;padding:8px 14px;margin:4px;cursor:pointer}.chip u{color:red;text-decoration:none}
+</style></head><body>
+<div class="ib" id="ib" hidden><span>📱</span><span>অ্যাপ হিসেবে ইনস্টল করুন</span><button class="y" data-a="inst">ইনস্টল</button><button class="x" data-a="x">✕</button></div>
+<div id="app"></div><div class="toast" id="t"></div><div class="mb" id="m" hidden></div>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getFirestore,collection,doc,getDoc,getDocs,setDoc,addDoc,updateDoc,deleteDoc,onSnapshot,query,where}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{getAuth,onAuthStateChanged,signInAnonymously,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendEmailVerification,sendPasswordResetEmail,updateProfile,GoogleAuthProvider,linkWithPopup,signInWithPopup,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+const app=initializeApp({apiKey:"AIzaSyBQC9J0ZK8Ey1XebXWssBQPGLA79N9AQwk",authDomain:"sakib-store5.firebaseapp.com",projectId:"sakib-store5",storageBucket:"sakib-store5.firebasestorage.app",messagingSenderId:"231183241434",appId:"1:231183241434:web:5b6d5f8861b7c0f54a15e3"});
+const db=getFirestore(app),au=getAuth(app),MASTER="admin10sakibstore@gmail.com",CODE="sakib123";
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bn=n=>String(Math.round(Number(n)||0)).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const DL={'গোবিন্দল':20,'সিংগাইর বাজার':20,'নীলটেক':20,'পুকুরপাড়া':20,'ঘোনাপাড়া':20,'বকচর':20,'সিংগাইর উপজেলার ভেতরে':40,'নিজে লেখুন':50};
+const ST={Pending:'⏳ Pending',Confirmed:'✅ Confirmed','On Delivery':'🚚 On Delivery',Delivered:'🏁 Delivered',Cancelled:'❌ Cancelled'};
+const EM=['👨','👩','👦','👧','🧔','👱','👴','👵','🧑','👮','👷','🧑‍🌾','🧑‍🍳','🧑‍💼','🦸','😊','😎','🥳','🤩','🐱','🐶','🦊','🐼','🦁','🦄','🌟','🚀','🌈'];
+const GR=['linear-gradient(135deg,#1a7a43,#27ae60)','linear-gradient(135deg,#0f3460,#16213e)','linear-gradient(135deg,#8e44ad,#6c3483)','linear-gradient(135deg,#e67e22,#d35400)','linear-gradient(135deg,#2980b9,#1a5276)','linear-gradient(135deg,#16a085,#1abc9c)'];
+const PF0={name:'',price:'',unit:'১ কেজি',category:'',stock:100,image:''};
+const S={p:JSON.parse(localStorage.sp||'[]'),cart:{},v:'home',cat:'সব পণ্য',q:'',u:null,role:null,ord:[],all:[],req:[],adm:[],set:{notice:'সাকিব স্টোরে আপনাকে স্বাগতম! 🌿 সেরা মানের পণ্য, সাশ্রয়ী মূল্যে।',header:'',cats:[],covers:[],notifs:[]},at:'orders',af:'All',ed:null,pf:{...PF0},f:{loc:'গোবিন্দল',pay:'Cash on Delivery',emoji:'👤',cover:GR[0]},m:null,am:'choice',eo:null,dr:0};
+let dp,taps=0,tt,uo;
+const T=m=>{$('#t').textContent=m;clearTimeout(T.i);T.i=setTimeout(()=>$('#t').textContent='',4000)};
+const cnt=()=>Object.values(S.cart).reduce((a,b)=>a+b,0),act=()=>(S.set.notifs||[]).filter(n=>n.exp>Date.now());
+const cats=()=>['সব পণ্য',...(S.set.cats?.length?S.set.cats:[...new Set(S.p.map(p=>p.category).filter(Boolean))])];
+const card=p=>{const n=S.cart[p.id]||0;return`<div class="c">${p.image?`<img src="${esc(p.image)}" alt="" loading="lazy" onerror="this.outerHTML='<div class=ph>P</div>'">`:'<div class="ph">P</div>'}<b>${esc(p.name)}</b><div class="pr">৳${bn(p.price)}</div><small>${esc(p.unit)}</small>${p.stock>0?`<small>স্টক: ${bn(p.stock)}</small>`:''}${p.stock<=0?'<button class="b" disabled>স্টক নেই</button>':n?`<div class="q"><button data-a="m" data-i="${p.id}">−</button><span>${bn(n)}</span><button data-a="p" data-i="${p.id}">+</button></div>`:`<button class="b" data-a="p" data-i="${p.id}">যোগ করুন</button>`}</div>`};
+const fl=c=>S.p.filter(p=>(c=='সব পণ্য'||p.category==c)&&String(p.name).toLowerCase().includes(S.q.toLowerCase()));
+const plist=c=>{const l=fl(c);return l.length?l.map(card).join(''):'<p class="em">কোনো পণ্য পাওয়া যায়নি</p>'};
+const home=()=>`<div class="sr"><input data-f="q" placeholder="যে কোন কিছু সার্চ করুন..." value="${esc(S.q)}"><span>🔍</span></div><div class="pills">${cats().map(c=>`<button data-a="cat" data-i="${esc(c)}" class="${S.cat==c?'on':''}">${esc(c)}</button>`).join('')}</div><div class="g3" id="pl">${plist(S.cat)}</div>`;
+const catV=()=>`<div class="cs"><div class="sd">${cats().map(c=>`<button data-a="cat" data-i="${esc(c)}" class="${S.cat==c?'on':''}">${esc(c)}</button>`).join('')}</div><div><h2 class="t">${esc(S.cat)}</h2><div class="g2">${plist(S.cat)}</div></div></div>`;
+const cartV=()=>{const L=Object.keys(S.cart).map(i=>[S.p.find(x=>x.id==i),S.cart[i]]).filter(([p])=>p);const h='<h2 class="t">আপনার কার্ট 🛒</h2>';if(!L.length)return h+'<p class="em" style="font-size:20px">কার্ট খালি!</p><button class="b" data-a="go" data-i="home">পণ্য বাছাই করুন</button>';const f=S.f,sub=L.reduce((a,[p,n])=>a+p.price*n,0),dc=DL[f.loc]??50;
+return h+`<div class="cd">${L.map(([p,n])=>`<div class="r" style="margin:8px 0"><span>${esc(p.name)}<br><small>${esc(p.unit)}</small></span><span class="q" style="width:104px"><button data-a="m" data-i="${p.id}">−</button><span>${bn(n)}</span><button data-a="p" data-i="${p.id}">+</button></span><b>৳${bn(p.price*n)}</b></div>`).join('')}</div><div class="cd"><h3>📍 ডেলিভারি তথ্য</h3><select data-f="loc">${Object.keys(DL).map(k=>`<option ${f.loc==k?'selected':''}>${k}</option>`).join('')}</select>${f.loc=='নিজে লেখুন'?`<input data-f="cl" placeholder="জায়গার নাম লিখুন" value="${esc(f.cl)}">`:''}<input data-f="name" placeholder="আপনার নাম *" value="${esc(f.name)}"><input data-f="phone" type="tel" placeholder="মোবাইল নম্বর *" value="${esc(f.phone)}"><div class="r"><input data-f="district" placeholder="জেলা" value="${esc(f.district)}"><input data-f="area" placeholder="থানা/উপজেলা" value="${esc(f.area)}"></div><textarea data-f="addr" placeholder="গ্রাম/রোড/বাড়ি নং *">${esc(f.addr)}</textarea><select data-f="pay">${['Cash on Delivery','Bkash','Nogod'].map(k=>`<option ${f.pay==k?'selected':''}>${k}</option>`).join('')}</select>${f.pay!='Cash on Delivery'?`<p>📲 Send Money: <b>01723539738</b></p><input data-f="snd" placeholder="যে নম্বর থেকে পাঠিয়েছেন *" value="${esc(f.snd)}"><input data-f="trx" placeholder="Transaction ID *" value="${esc(f.trx)}">`:''}<div class="r"><span>পণ্যের দাম:</span><b>৳${bn(sub)}</b></div><div class="r"><span>ডেলিভারি:</span><b>৳${bn(dc)}</b></div><div class="r" style="font-size:19px"><span>মোট বিল:</span><b>৳${bn(sub+dc)}</b></div><button class="b" data-a="order">✅ অর্ডার নিশ্চিত করুন (৳${bn(sub+dc)})</button></div>`};
+const cvs=()=>{const c=S.f.cover||GR[0];return c.startsWith('http')?`background:url(${esc(c)}) center/cover`:`background:${c}`};
+const oc=o=>{const x=S.eo==o.id;return`<div class="oc"><div class="r" data-a="eo" data-i="${esc(o.id)}"><b>Order #${esc(o.id)}</b><span class="st">${ST[o.status]||o.status} ${x?'▲':'▼'}</span></div><small>${new Date(o.ts).toLocaleString('bn-BD')}</small><p>মোট: <b>৳${bn(o.total)}</b></p>${x?`<hr>${(o.items||[]).map(i=>`<div class="r"><span>${esc(i.name)} × ${bn(i.qty)}</span><b>৳${bn(i.price*i.qty)}</b></div>`).join('')}<small>পেমেন্ট: ${esc(o.info?.pay)} | ${esc(o.info?.loc)}</small>${o.status=='Pending'?`<button class="b2" style="color:#ef4444;border-color:#ef4444" data-a="co" data-i="${esc(o.id)}">❌ অর্ডার বাতিল করুন</button>`:''}`:''}</div>`};
+const prof=()=>{const u=S.u;if(!u||u.isAnonymous){const m=S.am,f=S.f;return`<div style="text-align:center"><div style="font-size:70px">🛒</div><h2 class="t">লগইন করুন</h2>${m=='choice'?`<p style="margin-bottom:16px">অর্ডার ট্র্যাক ও তথ্য সেভ করতে লগইন করুন।</p><button class="b2" style="border-color:#ddd;color:#000" data-a="gl">G Google দিয়ে লগইন</button><button class="b" data-a="am" data-i="login">📧 ইমেইল দিয়ে লগইন</button><button class="b2" data-a="am" data-i="reg">✏️ নতুন অ্যাকাউন্ট তৈরি করুন</button><p style="margin:14px">অথবা</p><button class="b2" data-a="go" data-i="home">👤 গেস্ট হিসেবে প্রবেশ করুন</button>`:`${m=='reg'?`<input data-f="rn" placeholder="আপনার নাম" value="${esc(f.rn)}">`:''}<input data-f="ae" type="email" placeholder="ইমেইল" value="${esc(f.ae)}">${m!='forgot'?'<input data-f="ap" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)">':''}<button class="b" data-a="${m=='login'?'el':m=='reg'?'er':'fp'}">${m=='login'?'লগইন করুন':m=='reg'?'অ্যাকাউন্ট তৈরি করুন':'রিসেট লিংক পাঠান'}</button>${m=='login'?'<button class="b2" data-a="am" data-i="forgot">পাসওয়ার্ড ভুলে গেছেন?</button>':''}<button class="b2" data-a="am" data-i="choice">← ফিরে যান</button>`}</div><h3 style="margin:18px 0 8px">📦 এই ডিভাইসের অর্ডার (${bn(S.ord.length)})</h3>${S.ord.map(oc).join('')}`}
+const f=S.f;return`<div class="cv" style="${cvs()}"><button data-a="mo" data-i="cover">🖼️ কভার পরিবর্তন</button></div><div class="av"><span data-a="mo" data-i="emoji">${f.emoji||'👤'}</span><div><h3>${esc(f.name||u.displayName||'নাম দিন')}</h3><small>${esc(u.email)}${u.emailVerified?'':' ⚠️ ভেরিফাই করুন'}</small></div></div><h3 style="text-align:center;color:#1a7a43;margin:16px 0">✏️ আপনার তথ্য</h3><input data-f="name" placeholder="আপনার নাম" value="${esc(f.name)}"><input data-f="phone" type="tel" placeholder="মোবাইল নম্বর" value="${esc(f.phone)}"><div class="r"><input data-f="district" placeholder="জেলা" value="${esc(f.district)}"><input data-f="area" placeholder="থানা/উপজেলা" value="${esc(f.area)}"></div><textarea data-f="addr" placeholder="গ্রাম/রোড/বাড়ি নং">${esc(f.addr)}</textarea><button class="b" data-a="sv">💾 তথ্য সেভ করুন</button><h3 style="margin:18px 0 8px">📦 আপনার অর্ডার (${bn(S.ord.length)})</h3>${S.ord.map(oc).join('')||'<p>কোনো অর্ডার নেই।</p>'}<button class="bd" style="margin-top:20px" data-a="mo" data-i="logout">🚪 লগ আউট করুন</button>`};
+const about=()=>`<div style="text-align:center"><h2 class="t">About Us</h2><div style="font-size:60px">🌿</div><h3>সাকিব স্টোর</h3><p style="margin:10px">সাকিব স্টোর একটি বিশ্বস্ত অনলাইন গ্রোসারি শপ। সাশ্রয়ী মূল্যে ফ্রেশ পণ্য আপনাদের দুয়ারে পৌঁছে দেই।</p><div class="cd" style="margin-top:20px;text-align:center"><b>📞 যোগাযোগ:</b><p>০১৭২৪৪০৯২১৯<br>০১৭৩৫৩৭৬০৭৯<br>০১৭২৩৫৩৯৭৩৮</p></div></div>`;
+const adm=()=>{let b='';const P=S.pf,pend=S.all.filter(o=>o.status=='Pending').length;
+if(S.at=='orders')b=`<div class="r" style="margin-bottom:10px"><h3>অর্ডার ম্যানেজমেন্ট</h3><button class="b2" style="width:auto" data-a="at" data-i="orders">↻ রিফ্রেশ</button></div><div class="fl">${['All',...Object.keys(ST)].map(k=>`<button data-a="af" data-i="${k}" class="${S.af==k?'on':''}">${k}</button>`).join('')}</div>${S.all.filter(o=>S.af=='All'||o.status==S.af).map(o=>`<div class="oc" style="border-left:5px solid ${o.status=='Cancelled'?'#ef4444':'#27ae60'}"><div class="r"><b>#${esc(o.id)}</b>${o.cancelledByCustomer?'<span class="tg">গ্রাহক বাতিল</span>':''}<small>${new Date(o.ts).toLocaleString('bn-BD')}</small></div><div style="background:#f6f8f7;border-radius:10px;padding:8px;margin:6px 0;font-size:14px"><b>নাম:</b> ${esc(o.info?.name)} | <b>মোবাইল:</b> ${esc(o.info?.phone)}<br><b>ঠিকানা:</b> ${esc(o.info?.loc)}, ${esc(o.info?.addr)}, ${esc(o.info?.area)}, ${esc(o.info?.district)}<br><b>পণ্য:</b> ${(o.items||[]).map(i=>esc(i.name)+'('+bn(i.qty)+')').join(', ')}</div><p><b>পেমেন্ট:</b> ${esc(o.info?.pay)} | <b>মোট:</b> ৳${bn(o.total)}</p>${o.info?.trx?`<p style="background:#fff8e1;border-radius:8px;padding:6px;font-family:monospace;font-size:12px">TrxID: ${esc(o.info.trx)} | Sender: ${esc(o.info.snd)}</p>`:''}${o.cancelledByCustomer?'<p>🔒 পরিবর্তন সম্ভব নয়</p>':`<select data-st="${esc(o.id)}">${Object.keys(ST).map(k=>`<option value="${k}" ${o.status==k?'selected':''}>${ST[k]}</option>`).join('')}</select>`}</div>`).join('')||'<p class="em">কোনো অর্ডার নেই</p>'}`;
+if(S.at=='stock')b=`<div class="cd"><h3>${S.ed?'✏️ এডিট পণ্য':'➕ নতুন পণ্য'}</h3><input data-pf="name" placeholder="পণ্যের নাম" value="${esc(P.name)}"><div class="r"><input data-pf="price" type="number" placeholder="দাম (৳)" value="${esc(P.price)}"><input data-pf="unit" placeholder="পরিমাণ" value="${esc(P.unit)}"></div><div class="r"><select data-pf="category">${['',...cats().slice(1)].map(c=>`<option ${P.category==c?'selected':''}>${esc(c)}</option>`).join('')}</select><input data-pf="stock" type="number" placeholder="স্টক" value="${esc(P.stock)}"></div><input data-pf="image" placeholder="ছবির URL" value="${esc(P.image)}"><button class="b" data-a="sp">${S.ed?'আপডেট':'যোগ করুন'}</button>${S.ed?'<button class="bd" data-a="cp">বাতিল</button>':''}</div><h3>স্টক লিস্ট (${bn(S.p.length)}টি)</h3>${S.p.map(p=>`<div class="oc"><div class="r"><b>${esc(p.name)}</b><span>৳${bn(p.price)}/${esc(p.unit)} | স্টক: <b style="color:${p.stock<=5?'red':'inherit'}">${bn(p.stock)}</b></span></div><div class="r"><button class="b2" data-a="ep" data-i="${p.id}">Edit</button><button class="bd" data-a="dp" data-i="${p.id}">Del</button></div></div>`).join('')}`;
+if(S.at=='settings'){const mst=S.role=='master';b=`${mst?`<div class="cd"><div class="r"><h3>👮 Admins</h3><button class="b" style="width:auto" data-a="mo" data-i="addadm">+ যোগ</button></div>${S.adm.map(a=>`<div class="r" style="margin:8px 0"><div><b>${esc(a.email||a.id.slice(0,10))}</b><br><span class="st">${a.role=='master'?'👑 Master':'✏️ Editor'}${a.id==S.u?.uid?' (আপনি)':''}</span></div>${a.role!='master'?`<button class="bd" style="width:auto" data-a="ra" data-i="${a.id}">সরান</button>`:''}</div>`).join('')}</div><div class="cd"><h3>⏳ অ্যাডমিন অনুরোধ (${bn(S.req.length)})</h3>${S.req.map(r=>`<div class="r" style="margin:6px 0"><small>${esc(r.email)}</small><span><button class="b" style="width:auto" data-a="aq" data-i="${r.id}">✅</button> <button class="bd" style="width:auto" data-a="rq" data-i="${r.id}">❌</button></span></div>`).join('')||'<small>কোনো অপেক্ষমাণ অনুরোধ নেই।</small>'}</div>`:''}<div class="cd"><h3>🗂️ ক্যাটাগরি ম্যানেজমেন্ট</h3><div class="r"><input data-f="nc" placeholder="নতুন ক্যাটাগরির নাম..." value="${esc(S.f.nc)}"><button class="b" style="width:auto" data-a="ac">+ যোগ</button></div>${cats().slice(1).map(c=>`<span class="chip">${esc(c)} <u data-a="dc" data-i="${esc(c)}">✕</u></span>`).join('')}</div><div class="cd"><h3>🖼️ হেডার ছবি (URL)</h3><input data-sf="header" value="${esc(S.set.header)}"><h3>📢 চলমান নোটিশ</h3><textarea data-sf="notice">${esc(S.set.notice)}</textarea><button class="b" data-a="ss">সেভ করুন</button></div><div class="cd"><h3>🔔 পুশ নোটিফিকেশন</h3><input data-f="nt" placeholder="নোটিফিকেশন মেসেজ..." value="${esc(S.f.nt)}"><input data-f="nm" type="number" placeholder="কত মিনিট?" value="${esc(S.f.nm||60)}"><button class="b" style="background:#e67e22" data-a="sn">সেন্ড করুন</button></div><div class="cd"><h3>🖼️ কভার ফটো</h3><div class="r"><input data-f="cu" placeholder="ছবির URL..." value="${esc(S.f.cu)}"><button class="b" style="width:auto" data-a="acv">যোগ</button></div><div class="cg">${(S.set.covers||[]).map((u,i)=>`<div style="background-image:url(${esc(u)})" data-a="dcv" data-i="${i}" title="মুছুন"></div>`).join('')}</div></div>`}
+return`<div class="hd"><h1>অ্যাডমিন ড্যাশবোর্ড</h1><button class="b2" style="width:auto;background:#fff3;color:#fff;border:0" data-a="aout">🚪 Panel লগআউট</button></div><main>${S.at=='orders'?`<div class="sg"><div>মোট পণ্য<b>${bn(S.p.length)}</b></div><div>মোট অর্ডার<b>${bn(S.all.length)}</b></div></div>`:''}${b}</main>`};
+const modal=()=>{const m=S.m;let h='';
+if(m=='admin')h=`<h3>🛡️ অ্যাডমিন লগইন</h3>${S.u?.isAnonymous?'<input data-f="ae" type="email" placeholder="ইমেইল"><input data-f="ap" type="password" placeholder="পাসওয়ার্ড">':''}<input data-f="ac" placeholder="অ্যাক্সেস কোড (নতুন অ্যাডমিন অনুরোধে)"><button class="b" data-a="alog">প্রবেশ করুন</button><button class="b2" data-a="close">বাতিল</button>`;
+if(m=='emoji')h=`<h3>প্রোফাইল ইমোজি</h3><div class="eg">${EM.map(e=>`<button data-a="em" data-i="${e}">${e}</button>`).join('')}</div>`;
+if(m=='cover')h=`<h3>কভার বেছে নিন</h3><div class="cg">${[...GR,...(S.set.covers||[])].map((c,i)=>`<div style="${c.startsWith('http')?`background-image:url(${esc(c)})`:`background:${c}`}" data-a="cv" data-i="${i}"></div>`).join('')}</div><button class="b2" data-a="close">বন্ধ করুন</button>`;
+if(m=='notif')h=`<h3>🔔 নোটিফিকেশন</h3>${act().map(n=>`<div class="cd" style="border-left:4px solid #27ae60"><p>${esc(n.text)}</p><small>মেয়াদ: ${new Date(n.exp).toLocaleString('bn-BD')}</small></div>`).join('')||'<p>এই মুহূর্তে কোনো নোটিফিকেশন নেই।</p>'}<button class="b" data-a="close">ঠিক আছে</button>`;
+if(m=='logout')h=`<h3>🚪 লগ আউট করবেন?</h3><div class="r"><button class="bd" data-a="lo">হ্যাঁ</button><button class="b2" data-a="close">বাতিল</button></div>`;
+if(m=='addadm')h=`<h3>Admin যোগ করুন</h3><input data-f="au" placeholder="Firebase User UID"><button class="b" data-a="aa">যোগ করুন</button><button class="b2" data-a="close">বাতিল</button>`;
+return`<div class="md">${h}</div>`};
+const render=()=>{let h='';const ad=S.v=='admin'&&S.role;
+if(ad)h=adm();else{const big=S.v=='home',bell=`<button class="ic" data-a="mo" data-i="notif">🔔${act().length?'<i></i>':''}</button>`;
+h=`<div class="hd ${big?'big':''}" style="${big&&S.set.header?`background-image:linear-gradient(#0003,#0003),url(${esc(S.set.header)})`:''}"><button class="ic" data-a="dr">☰</button>${big?'':'<h1>সাকিব স্টোর</h1>'}${bell}</div><div class="mq"><span>📢 ${esc(S.set.notice)}</span></div><main>${({home,cats:catV,cart:cartV,profile:prof,about}[S.v]||home)()}</main>`}
+h+=S.dr?`<div class="dr" data-a="dr"><div><h3><span>🌿 সাকিব স্টোর</span><span>✕</span></h3><p data-a="go" data-i="home">🏠 হোম</p><p data-a="go" data-i="profile">👤 প্রোফাইল</p><p data-a="inst">📲 অ্যাপ ইনস্টল</p><p data-a="go" data-i="about">ℹ️ About Us</p></div></div>`:'';
+const N=ad?[['orders','📦','অর্ডার',pend()],['stock','📊','স্টক'],['settings','⚙️','সেটিং',S.req.length],['home','🏠','হোম']]:[...(S.role?[['admin','🛡️','প্যানেল']]:[]),['home','🏠','হোম'],['cats','🗂️','ক্যাটাগরি'],['cart','🛒','কার্ট',cnt()],['profile','👤','প্রোফাইল']];
+h+=`<nav class="${ad?'ad':''}">${N.map(([k,i,l,c])=>`<a data-a="${ad?'at':'go'}" data-i="${k}" class="${(ad?S.at==k:S.v==k)?'on':''}"><i>${i}</i>${l}${c?`<b>${bn(c)}</b>`:''}</a>`).join('')}</nav>`;
+$('#app').innerHTML=h;$('#m').innerHTML=S.m?modal():'';$('#m').hidden=!S.m};
+const pend=()=>S.all.filter(o=>o.status=='Pending').length;
+const rr=()=>{if(!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName))render()};
+const myOrders=async()=>{if(!S.u)return;try{const s=await getDocs(query(collection(db,'orders'),where('userId','==',S.u.uid)));S.ord=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.ts-a.ts)}catch(e){}};
+const loadAdm=async()=>{try{S.adm=(await getDocs(collection(db,'Admins'))).docs.map(d=>({id:d.id,...d.data()}));S.req=(await getDocs(collection(db,'adminRequests'))).docs.map(d=>({id:d.id,...d.data()})).filter(r=>r.status=='pending')}catch(e){}};
+const saveSet=async d=>{try{await setDoc(doc(db,'settings','general'),d,{merge:true});return 1}catch(e){T('সমস্যা: '+(e.code||''));return 0}};
+const chk=async u=>{S.role=null;if(u&&!u.isAnonymous)try{const d=await getDoc(doc(db,'Admins',u.uid));if(d.exists())S.role=d.data().role;else if(u.email==MASTER&&u.emailVerified){await setDoc(doc(db,'Admins',u.uid),{role:'master',email:u.email});S.role='master'}}catch(e){}
+if(S.role&&!uo)uo=onSnapshot(collection(db,'orders'),s=>{S.all=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.ts-a.ts);rr()});
+if(!S.role&&uo){uo();uo=null;S.all=[]}if(S.role)loadAdm()};
+onAuthStateChanged(au,async u=>{if(!u){try{await signInAnonymously(au)}catch(e){T('Firebase এ Anonymous Sign-in চালু করুন')}return}S.u=u;await chk(u);if(!S.role&&S.v=='admin')S.v='home';
+if(!u.isAnonymous)try{const d=await getDoc(doc(db,'users',u.uid));if(d.exists())Object.assign(S.f,d.data().info||{})}catch(e){}
+await myOrders();render()});
+onSnapshot(collection(db,'products'),s=>{S.p=s.docs.map(d=>({id:d.id,...d.data()}));try{localStorage.sp=JSON.stringify(S.p)}catch(e){}rr()},()=>T('পণ্য লোড হয়নি, ক্যাশ দেখানো হচ্ছে'));
+onSnapshot(doc(db,'settings','general'),s=>{if(s.exists())S.set={...S.set,...s.data()};rr()});
+const A={
+go:i=>{S.v=i;S.dr=0;S.m=null;window.scrollTo(0,0);if(i=='profile')myOrders().then(render);
+if(i=='home'&&!S.role||i=='home'){if(++taps>=7){taps=0;S.m='admin'}else{clearTimeout(tt);tt=setTimeout(()=>taps=0,3000)}}render()},
+dr:()=>{S.dr=S.dr?0:1;render()},mo:i=>{S.m=i;render()},close:()=>{S.m=null;delete S.f.ap;render()},
+cat:i=>{S.cat=i;render()},af:i=>{S.af=i;render()},eo:i=>{S.eo=S.eo==i?null:i;render()},am:i=>{S.am=i;render()},
+p:i=>{const p=S.p.find(x=>x.id==i);if((S.cart[i]||0)>=p.stock)return T('স্টকের বেশি অর্ডার সম্ভব নয়');S.cart[i]=(S.cart[i]||0)+1;render()},
+m:i=>{if(--S.cart[i]<=0)delete S.cart[i];render()},
+inst:async()=>{S.dr=0;if(dp){dp.prompt();await dp.userChoice;dp=null;$('#ib').hidden=true}else T('ব্রাউজার মেনু (⋮) → Add to Home screen চাপুন');render()},
+x:()=>{$('#ib').hidden=true;sessionStorage.nb=1},
+em:i=>{S.f.emoji=i;S.m=null;A.sv()},
+cv:i=>{S.f.cover=[...GR,...(S.set.covers||[])][i];S.m=null;A.sv()},
+sv:async()=>{const f=S.f;if(!S.u||S.u.isAnonymous){render();return}try{await setDoc(doc(db,'users',S.u.uid),{info:{name:f.name||'',phone:f.phone||'',district:f.district||'',area:f.area||'',addr:f.addr||'',emoji:f.emoji||'👤',cover:f.cover||''}},{merge:true});T('প্রোফাইল আপডেট! ✅')}catch(e){T('সেভ সমস্যা')}render()},
+gl:async()=>{const g=new GoogleAuthProvider();try{await linkWithPopup(au.currentUser,g)}catch(e){if(e.code=='auth/credential-already-in-use'||e.code=='auth/email-already-in-use'){try{await signInWithPopup(au,g)}catch(x){return T('লগইন সমস্যা: '+x.code)}}else if(e.code!='auth/popup-closed-by-user')return T('লগইন সমস্যা: '+e.code)}
+await au.currentUser.reload();S.u=au.currentUser;await chk(S.u);await myOrders();T('লগইন সফল! ✅');render()},
+el:async()=>{const f=S.f;try{const r=await signInWithEmailAndPassword(au,f.ae||'',f.ap||'');if(!r.user.emailVerified){await signOut(au);return T('ইমেইল ভেরিফাই করুন! ইনবক্স ও Spam দেখুন।')}T('লগইন সফল! ✅')}catch(e){T('ইমেইল বা পাসওয়ার্ড ভুল')}delete f.ap},
+er:async()=>{const f=S.f;if(!f.rn||!f.ae||(f.ap||'').length<6)return T('নাম, ইমেইল ও ৬+ অক্ষরের পাসওয়ার্ড দিন');try{const r=await createUserWithEmailAndPassword(au,f.ae,f.ap);await updateProfile(r.user,{displayName:f.rn});await sendEmailVerification(r.user);await signOut(au);S.am='login';T('অ্যাকাউন্ট তৈরি! ইমেইল ভেরিফাই করে লগইন করুন (Spam দেখুন)।')}catch(e){T('সমস্যা: '+e.code)}render()},
+fp:async()=>{try{await sendPasswordResetEmail(au,S.f.ae||'');S.am='login';T('রিসেট ইমেইল পাঠানো হয়েছে।')}catch(e){T('সমস্যা: '+e.code)}render()},
+lo:async()=>{S.m=null;S.cart={};S.role=null;S.v='home';S.f={loc:'গোবিন্দল',pay:'Cash on Delivery',emoji:'👤',cover:GR[0]};await signOut(au)},
+co:async i=>{if(!confirm('অর্ডার বাতিল করবেন?'))return;try{await updateDoc(doc(db,'orders',i),{status:'Cancelled',cancelledByCustomer:true});await myOrders();T('অর্ডার বাতিল হয়েছে।')}catch(e){T('বাতিল করা যায়নি')}render()},
+order:async()=>{const f=S.f,L=Object.keys(S.cart).map(i=>[S.p.find(x=>x.id==i),S.cart[i]]).filter(([p])=>p);if(!L.length)return;
+if(!f.name||!f.phone||!f.addr)return T('নাম, মোবাইল ও ঠিকানা দিন');if(f.pay!='Cash on Delivery'&&(!f.snd||!f.trx))return T('সেন্ডার নম্বর ও TrxID দিন');
+const items=L.map(([p,n])=>({id:p.id,name:p.name,unit:p.unit,price:p.price,qty:n})),dc=DL[f.loc]??50,id=Math.random().toString(36).slice(2,8).toUpperCase();
+try{await setDoc(doc(db,'orders',id),{items,userId:S.u.uid,status:'Pending',cancelledByCustomer:false,total:items.reduce((a,i)=>a+i.price*i.qty,0)+dc,ts:Date.now(),info:{name:f.name,phone:f.phone,loc:f.loc=='নিজে লেখুন'?f.cl||'':f.loc,addr:f.addr,district:f.district||'',area:f.area||'',pay:f.pay,snd:f.snd||'',trx:f.trx||''}});
+L.forEach(([p,n])=>updateDoc(doc(db,'products',p.id),{stock:Math.max(0,p.stock-n)}).catch(()=>{}));S.cart={};await myOrders();S.v='profile';render();T('অর্ডার সফল! 🎉 আইডি: '+id)}catch(e){T('সমস্যা: '+(e.code||e.message))}},
+alog:async()=>{const f=S.f;if(S.u.isAnonymous){try{await signInWithEmailAndPassword(au,f.ae||'',f.ap||'')}catch(e){return T('ইমেইল বা পাসওয়ার্ড ভুল')}}
+const u=au.currentUser;S.u=u;await chk(u);if(S.role){S.m=null;S.v='admin';S.at='orders';delete f.ap;render();return T('স্বাগতম, অ্যাডমিন!')}
+if(f.ac==CODE){try{await addDoc(collection(db,'adminRequests'),{uid:u.uid,email:u.email,status:'pending',createdAt:Date.now()});T('অনুরোধ পাঠানো হয়েছে। মাস্টার অ্যাডমিন অনুমোদন দিলে ঢুকতে পারবেন।')}catch(e){T('অনুরোধ পাঠাতে সমস্যা')}}else T('আপনি অ্যাডমিন নন। সঠিক অ্যাক্সেস কোড দিন।');S.m=null;render()},
+aout:()=>{S.v='home';render()},
+at:i=>{if(i=='home'){S.v='home';return render()}S.v='admin';S.at=i;if(i!='stock')loadAdm().then(render);render()},
+sp:async()=>{const P=S.pf;if(!P.name||!P.price)return T('নাম ও দাম দিন');const d={...P,price:Number(P.price),stock:Number(P.stock)};delete d.id;try{S.ed?await updateDoc(doc(db,'products',S.ed),d):await addDoc(collection(db,'products'),d);T('সেভ হয়েছে ✅');S.ed=null;S.pf={...PF0};render()}catch(e){T('সমস্যা: '+e.code)}},
+cp:()=>{S.ed=null;S.pf={...PF0};render()},ep:i=>{S.ed=i;S.pf={...S.p.find(x=>x.id==i)};window.scrollTo(0,0);render()},
+dp:async i=>{if(confirm('ডিলিট করবেন?'))try{await deleteDoc(doc(db,'products',i))}catch(e){T('সমস্যা')}},
+ss:async()=>{if(await saveSet({header:S.set.header||'',notice:S.set.notice}))T('সেটিংস সেভ! ✅')},
+ac:async()=>{const n=(S.f.nc||'').trim();if(!n)return;const c=[...cats().slice(1)];if(!c.includes(n))c.push(n);if(await saveSet({cats:c})){S.f.nc='';T('যোগ হয়েছে ✅')}render()},
+dc:async i=>{if(confirm('ক্যাটাগরি মুছবেন?'))await saveSet({cats:cats().slice(1).filter(c=>c!=i)})},
+sn:async()=>{if(!S.f.nt)return;const l=[...act(),{id:Date.now(),text:S.f.nt,exp:Date.now()+(+S.f.nm||60)*60000}];if(await saveSet({notifs:l})){S.f.nt='';T('নোটিফিকেশন পাঠানো হয়েছে ✅')}render()},
+acv:async()=>{const u=(S.f.cu||'').trim();if(!u)return;if(await saveSet({covers:[...(S.set.covers||[]),u]}))S.f.cu='';render()},
+dcv:async i=>{await saveSet({covers:(S.set.covers||[]).filter((_,k)=>k!=i)})},
+aa:async()=>{const u=(S.f.au||'').trim();if(!u)return;try{await setDoc(doc(db,'Admins',u),{role:'editor',uid:u});S.m=null;await loadAdm();T('Admin যোগ হয়েছে ✅')}catch(e){T('সমস্যা')}render()},
+ra:async i=>{if(confirm('এই admin-কে সরাবেন?'))try{await deleteDoc(doc(db,'Admins',i));await loadAdm();render()}catch(e){T('সমস্যা')}},
+aq:async i=>{const r=S.req.find(x=>x.id==i);try{await setDoc(doc(db,'Admins',r.uid),{role:'editor',email:r.email});await updateDoc(doc(db,'adminRequests',i),{status:'approved'});await loadAdm();render();T('অ্যাডমিন যোগ হয়েছে ✅')}catch(e){T('সমস্যা')}},
+rq:async i=>{try{await updateDoc(doc(db,'adminRequests',i),{status:'rejected'});await loadAdm();render()}catch(e){}}};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;if(el.classList.contains('dr')&&e.target!=el&&!e.target.closest('p,h3 span:last-child'))return;A[el.dataset.a]?.(el.dataset.i)});
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.f){S.f[d.f]=t.value;if(d.f=='q'){S.q=t.value;$('#pl').innerHTML=plist(S.cat)}}if(d.pf)S.pf[d.pf]=t.value;if(d.sf)S.set[d.sf]=t.value});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(d.st)updateDoc(doc(db,'orders',d.st),{status:t.value}).then(()=>T('স্ট্যাটাস আপডেট ✅')).catch(()=>T('আপডেট সমস্যা'));if(d.f=='loc'||d.f=='pay')render()});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
+if(!matchMedia('(display-mode: standalone)').matches&&!sessionStorage.nb)$('#ib').hidden=false;
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+render();
+</script></body></html>
