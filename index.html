@@ -1,228 +1,305 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#15803d" />
+  <meta name="theme-color" content="#0f766e" />
   <link rel="manifest" href="manifest.json" />
-  <title>সাকিব স্টোর | অনলাইন মুদি দোকান</title>
+  <title>সাকিব স্টোর - অনলাইন মুদি দোকান</title>
   <style>
     :root {
-      --primary: #15803d;
-      --primary-dark: #166534;
-      --bg: #f4fbf6;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #facc15;
+      --bg: #f3f7f6;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
-      --border: #dcfce7;
-      --line: #e2e8f0;
+      --border: #e2e8f0;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 85px; }
-    header {
-      background: var(--primary); color: #fff; padding: 12px 14px;
-      position: sticky; top: 0; z-index: 20; display: flex;
-      justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    body { background: var(--bg); color: var(--text); padding-bottom: 84px; }
+    .hidden { display: none !important; }
+
+    /* Top Install Strip */
+    .install-strip {
+      background: #0f766e; color: #fff; padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand img {
-      width: 38px; height: 38px; border-radius: 10px; object-fit: cover;
-      background: #fff; border: 2px solid rgba(255,255,255,0.6);
+    .install-strip-left { display: flex; align-items: center; gap: 10px; font-size: 0.82rem; line-height: 1.35; }
+    .install-btn {
+      background: var(--accent); color: #1e293b; border: none; border-radius: 999px;
+      padding: 7px 14px; font-weight: 700; font-size: 0.8rem; cursor: pointer; white-space: nowrap;
     }
-    .brand h1 { font-size: 1.1rem; line-height: 1.2; }
-    .nav-btns { display: flex; gap: 6px; flex-wrap: wrap; }
-    .btn {
-      border: none; border-radius: 8px; padding: 8px 11px;
-      cursor: pointer; font-weight: 600; font-size: 0.85rem;
+    .close-strip { background: none; border: none; color: #fff; font-size: 1.1rem; cursor: pointer; padding: 2px 6px; }
+
+    /* Brand Header */
+    .store-header {
+      background: #fff; padding: 12px 16px; display: flex; align-items: center;
+      justify-content: space-between; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20;
     }
-    .btn-light { background: #fff; color: var(--primary-dark); }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-danger { background: #dc2626; color: #fff; }
-    .btn-outline { background: #fff; border: 1px solid var(--line); color: var(--text); }
-    .marquee-box {
-      background: #dcfce7; color: var(--primary-dark); padding: 8px 12px;
-      font-size: 0.85rem; font-weight: 600; border-bottom: 1px solid #bbf7d0;
+    .brand-wrap { display: flex; align-items: center; gap: 12px; }
+    .logo-circle {
+      width: 48px; height: 48px; border-radius: 50%; overflow: hidden;
+      background: #10b981; display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 1.4rem; flex-shrink: 0; border: 2px solid #d1fae5;
     }
-    .container { max-width: 980px; margin: 14px auto; padding: 0 12px; }
-    .controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    input, select, textarea {
-      padding: 10px 12px; border: 1px solid var(--line);
-      border-radius: 8px; background: #fff; font-size: 0.92rem; width: 100%;
+    .logo-circle img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-wrap h1 { font-size: 1.2rem; color: #0f172a; }
+    .brand-wrap p { font-size: 0.78rem; color: var(--muted); }
+    .cart-fab {
+      position: relative; width: 46px; height: 46px; border-radius: 14px;
+      background: #059669; color: #fff; border: none; font-size: 1.25rem; cursor: pointer;
     }
-    input[type="search"] { flex: 1; min-width: 190px; width: auto; }
-    select.filter-select { width: auto; min-width: 140px; }
-    .grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-      gap: 12px;
+    .fab-badge {
+      position: absolute; top: -5px; right: -5px; background: #f59e0b; color: #fff;
+      font-size: 0.72rem; font-weight: 700; min-width: 20px; height: 20px; border-radius: 999px;
+      display: flex; align-items: center; justify-content: center; padding: 0 5px;
     }
+
+    .container { max-width: 920px; margin: 14px auto; padding: 0 14px; }
+
+    /* Search & Offer Hero */
+    .search-box {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 11px 14px; display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .search-box input { border: none; outline: none; width: 100%; font-size: 0.95rem; background: transparent; }
+
+    .offer-hero {
+      background: linear-gradient(135deg, #059669, #0f766e); color: #fff;
+      border-radius: 20px; padding: 20px 18px; margin-bottom: 16px;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.18);
+    }
+    .offer-pill {
+      display: inline-block; background: var(--accent); color: #1e293b;
+      font-weight: 700; font-size: 0.78rem; padding: 5px 12px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .offer-hero h2 { font-size: 1.45rem; line-height: 1.35; margin-bottom: 8px; }
+    .offer-hero p { font-size: 0.88rem; opacity: 0.94; line-height: 1.45; }
+
+    /* Category Pills */
+    .cat-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; }
+    .pill-btn {
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: 0.85rem;
+      cursor: pointer; white-space: nowrap;
+    }
+    .pill-btn.active { background: #059669; color: #fff; border-color: #059669; }
+
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+    .section-head h3 { font-size: 1.15rem; }
+    .section-head span { font-size: 0.85rem; color: var(--muted); }
+
+    /* Products */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px; }
     .card {
-      background: var(--card); border: 1px solid var(--line);
-      border-radius: 12px; padding: 12px; display: flex;
-      flex-direction: column; justify-content: space-between; gap: 8px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
-    .p-img {
-      width: 100%; height: 110px; object-fit: cover; border-radius: 8px;
-      background: #f0fdf4;
+    .p-img { width: 100%; height: 105px; object-fit: cover; border-radius: 10px; background: #ecfdf5; }
+    .badge { display: inline-block; font-size: 0.72rem; background: #d1fae5; color: #065f46; padding: 3px 8px; border-radius: 999px; width: fit-content; font-weight: 600; }
+    .price { font-size: 1.05rem; font-weight: 700; color: #059669; }
+    .btn { border: none; border-radius: 10px; padding: 9px 12px; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
+    .btn-green { background: #059669; color: #fff; width: 100%; }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+
+    /* Track & Admin Panels */
+    .panel-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 20px;
+      padding: 18px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
-    .badge {
-      display: inline-block; font-size: 0.72rem; background: #dcfce7;
-      color: var(--primary-dark); padding: 2px 8px; border-radius: 999px; width: fit-content;
+    .track-input {
+      width: 100%; padding: 12px 14px; border: 1.5px solid #cbd5e1;
+      border-radius: 12px; font-size: 0.95rem; margin: 12px 0;
     }
-    .price { font-size: 1rem; font-weight: 700; color: var(--primary-dark); }
-    .meta { font-size: 0.78rem; color: var(--muted); }
-    .panel {
-      background: var(--card); border: 1px solid var(--line);
-      border-radius: 12px; padding: 14px; margin-bottom: 14px;
+    .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+    .stat-box {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px; text-align: left;
     }
-    .hidden { display: none; }
-    .row-item {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 10px 0; border-bottom: 1px solid var(--line); gap: 8px; flex-wrap: wrap;
+    .stat-box small { color: var(--muted); font-size: 0.85rem; }
+    .stat-box strong { display: block; font-size: 1.65rem; color: #059669; margin-top: 4px; }
+    .admin-top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .live-chip { background: #dcfce7; color: #166534; font-weight: 700; font-size: 0.78rem; padding: 6px 10px; border-radius: 12px; text-align: center; }
+    .pin-box {
+      background: #f8fafc; border-radius: 12px; padding: 12px; margin-top: 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
-    .loc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 8px; margin: 10px 0; }
-    .loc-btn {
-      padding: 8px; border-radius: 8px; border: 1px solid var(--line);
-      background: #fff; cursor: pointer; font-size: 0.82rem; text-align: left;
-    }
-    .loc-btn.active { border-color: var(--primary); background: #dcfce7; font-weight: 700; }
-    .notice {
-      font-size: 0.84rem; color: var(--muted); margin-bottom: 12px;
-      background: #fff; border: 1px solid var(--line); padding: 8px 12px; border-radius: 8px;
-    }
-    .bottom-bar {
+    .unlock-btn { background: #059669; color: #fff; border: none; border-radius: 10px; padding: 10px 14px; font-weight: 700; cursor: pointer; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 12px; }
+    .form-grid input, .form-grid select { padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.9rem; width: 100%; background: #fff; }
+    .list-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); gap: 8px; flex-wrap: wrap; }
+    .status-msg { font-size: 0.8rem; color: var(--muted); margin-bottom: 10px; }
+
+    /* Bottom Nav */
+    .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
-      border-top: 1px solid var(--line); display: flex; justify-content: space-around;
-      padding: 8px 6px; z-index: 20;
+      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 8px 4px; z-index: 25;
     }
-    .bottom-bar button {
-      background: none; border: none; font-weight: 600; font-size: 0.82rem;
-      color: var(--text); cursor: pointer; padding: 4px 8px;
+    .nav-item {
+      background: none; border: none; display: flex; flex-direction: column;
+      align-items: center; gap: 3px; font-size: 0.78rem; font-weight: 600;
+      color: #475569; cursor: pointer; padding: 4px; border-radius: 10px;
     }
+    .nav-item.active { background: #ecfdf5; color: #059669; }
+    .nav-item span.ico { font-size: 1.15rem; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <img src="icon-192.jpg" alt="সাকিব স্টোর লোগো" onerror="this.style.display='none'" />
+  <!-- Install Banner -->
+  <div id="installStrip" class="install-strip">
+    <div class="install-strip-left">
+      <span>📱</span>
+      <span>ফোনে অ্যাপ হিসেবে ব্যবহার করতে <b>"Add to Home Screen"</b> বা ইনস্টল করুন</span>
+    </div>
+    <button id="installBtn" class="install-btn" type="button" onclick="triggerInstall()">অ্যাপ ইনস্টল</button>
+    <button class="close-strip" type="button" onclick="document.getElementById('installStrip').classList.add('hidden')">✕</button>
+  </div>
+
+  <!-- Header -->
+  <header class="store-header">
+    <div class="brand-wrap">
+      <div class="logo-circle">
+        <img src="icon-192.jpg" alt="সাকিব স্টোর" onerror="this.style.display='none'; this.parentNode.textContent='🛒';" />
+      </div>
       <div>
         <h1>সাকিব স্টোর</h1>
-        <small style="opacity:0.9;">অনলাইন মুদি দোকান</small>
+        <p>তাজা পণ্য • দ্রুত হোম ডেলিভারি</p>
       </div>
     </div>
-    <div class="nav-btns">
-      <button class="btn btn-light" onclick="showTab('shop')">দোকান</button>
-      <button class="btn btn-light" onclick="showTab('orders')">অর্ডার (<span id="orderCount">0</span>)</button>
-      <button class="btn btn-light" onclick="showTab('admin')">অ্যাডমিন</button>
-      <button class="btn btn-light" onclick="showTab('cart')">কার্ট (<span id="cartCount">0</span>)</button>
-    </div>
+    <button class="cart-fab" type="button" onclick="switchTab('cart')" aria-label="কার্ট">
+      🛍️
+      <span id="cartBadge" class="fab-badge">0</span>
+    </button>
   </header>
 
-  <div id="topNoticeBar" class="marquee-box">📢 সাকিব স্টোরে আপনাকে স্বাগতম! সেরা মানের পণ্য, সাশ্রয়ী মূল্যে।</div>
-
   <main class="container">
-    <div id="statusNotice" class="notice">Firestore ডাটাবেসের সাথে যুক্ত হচ্ছে...</div>
+    <p id="dbStatus" class="status-msg">Firestore ডাটাবেসের সাথে যুক্ত হচ্ছে...</p>
 
-    <!-- দোকান -->
+    <!-- ১. দোকান ট্যাব -->
     <section id="tab-shop">
-      <div class="controls">
-        <input id="searchInput" type="search" placeholder="পণ্য খুঁজুন..." oninput="renderProducts()" />
-        <select id="categoryFilter" class="filter-select" onchange="renderProducts()">
-          <option value="সব পণ্য">সব পণ্য</option>
-          <option value="পাইকারি">পাইকারি</option>
-          <option value="চাল">চাল</option>
-          <option value="ডাল">ডাল</option>
-          <option value="তেল">তেল</option>
-          <option value="মসলা">মসলা</option>
-          <option value="পানীয়">পানীয়</option>
-          <option value="অন্যান্য">অন্যান্য</option>
-        </select>
+      <div class="search-box">
+        <span>🔍</span>
+        <input id="searchInput" type="search" placeholder="পণ্য খুঁজুন... যেমন: চাল / Rice" oninput="renderProducts()" />
       </div>
+
+      <div class="offer-hero">
+        <span class="offer-pill">🔥 আজকের বিশেষ অফার</span>
+        <h2>মাসের বাজার এখন হাতের মুঠোয়, সেরা দামে খাঁটি পণ্য!</h2>
+        <p>৳১,০০০ বা তার বেশি অর্ডারে ফ্রি হোম ডেলিভারি। ক্যাশ অন ডেলিভারি ও বিকাশ/নগদ সুবিধা।</p>
+      </div>
+
+      <div id="catPills" class="cat-pills"></div>
+
+      <div class="section-head">
+        <h3>সকল মুদি পণ্য</h3>
+        <span id="prodCountLabel">০টি পণ্য পাওয়া গেছে</span>
+      </div>
+
       <div id="productGrid" class="grid"></div>
     </section>
 
-    <!-- কার্ট ও চেকআউট -->
-    <section id="tab-cart" class="panel hidden">
-      <h2>আপনার কার্ট</h2>
-      <div id="cartItems" style="margin-top: 10px;"></div>
+    <!-- ২. অর্ডার ট্র্যাক ট্যাব -->
+    <section id="tab-orders" class="hidden">
+      <div class="panel-card">
+        <h2 style="font-size:1.35rem; line-height:1.3;">🚚 আপনার অর্ডার ট্র্যাক করুন</h2>
+        <p style="color:var(--muted); font-size:0.9rem; margin-top:6px;">
+          অর্ডার আইডি (যেমন: <b>ORD-1001</b>) অথবা আপনার মোবাইল নম্বর লিখে খুঁজুন।
+        </p>
+        <input id="trackQuery" class="track-input" type="text" placeholder="মোবাইল নম্বর (017...) বা অর্ডার আইডি" oninput="renderOrders()" />
+        <button class="btn btn-green" type="button" onclick="loadAndRenderOrders()">অর্ডার খুঁজুন</button>
+      </div>
 
-      <h3 style="margin-top: 14px; font-size: 1rem;">📍 ডেলিভারি এলাকা</h3>
-      <div id="locGrid" class="loc-grid"></div>
-      <input id="customLoc" type="text" class="hidden" placeholder="নিজের জায়গার নাম লিখুন..." style="margin-bottom: 10px;" />
+      <h3 style="margin-bottom:10px;">সাম্প্রতিক অর্ডারসমূহ (<span id="recentCount">0</span>টি)</h3>
+      <div id="ordersList"></div>
+    </section>
 
-      <h3 style="margin-top: 10px; font-size: 1rem;">🚚 ডেলিভারি তথ্য</h3>
-      <form onsubmit="placeOrder(event)" style="margin-top: 8px;" class="form-grid">
-        <input id="custName" type="text" placeholder="আপনার নাম *" required />
-        <input id="custPhone" type="tel" placeholder="মোবাইল নম্বর *" required />
-        <input id="custDistrict" type="text" placeholder="জেলা *" required />
-        <input id="custArea" type="text" placeholder="থানা/উপজেলা *" required />
-        <input id="custAddress" type="text" placeholder="গ্রাম/রোড/বাড়ি নং *" required />
-        <select id="payMethod" onchange="togglePayFields()">
-          <option value="Cash on Delivery">Cash on Delivery</option>
-          <option value="Bkash">Bkash</option>
-          <option value="Nogod">Nogod</option>
-        </select>
-        <input id="senderNumber" type="tel" class="hidden" placeholder="যে নম্বর থেকে পাঠিয়েছেন *" />
-        <input id="trxId" type="text" class="hidden" placeholder="Transaction ID *" />
-        <button class="btn btn-primary" type="submit">অর্ডার নিশ্চিত করুন</button>
-      </form>
+    <!-- ৩. অ্যাডমিন ট্যাব -->
+    <section id="tab-admin" class="hidden">
+      <div class="panel-card">
+        <div class="admin-top-row">
+          <div>
+            <h2 style="font-size:1.3rem;">⚙️ দোকানদার অ্যাডমিন প্যানেল</h2>
+            <p style="color:var(--muted); font-size:0.88rem; margin-top:6px; line-height:1.45;">
+              নতুন পণ্য যোগ করুন, দাম/স্টক পরিবর্তন করুন এবং কাস্টমারের অর্ডার স্ট্যাটাস আপডেট করুন।
+            </p>
+          </div>
+          <span class="live-chip">লাইভ<br/>মোড</span>
+        </div>
 
-      <div style="margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line);">
-        <p>পণ্যের দাম: ৳<span id="subTotal">0</span> | ডেলিভারি চার্জ: ৳<span id="delCharge">0</span></p>
-        <p style="margin-top: 6px; font-weight: 700; font-size: 1.05rem;">মোট বিল: ৳<span id="cartTotal">0</span></p>
+        <div class="pin-box">
+          <span style="font-size:0.88rem; color:#334155;">অ্যাডমিন পিন লক (<b>1234</b>):</span>
+          <button id="unlockBtn" class="unlock-btn" type="button" onclick="toggleAdminLock()">🔒 আনলক করুন</button>
+        </div>
+
+        <div id="adminControls" class="hidden">
+          <form onsubmit="addProduct(event)" class="form-grid">
+            <input id="pName" type="text" placeholder="পণ্যের নাম *" required />
+            <input id="pPrice" type="number" placeholder="দাম (৳) *" min="1" required />
+            <input id="pUnit" type="text" placeholder="পরিমাণ (যেমন: ১ কেজি)" value="১ কেজি" />
+            <select id="pCat">
+              <option value="চাল ও ডাল">চাল ও ডাল</option>
+              <option value="তেল ও ঘি">তেল ও ঘি</option>
+              <option value="আটা ও ময়দা">আটা ও ময়দা</option>
+              <option value="মসলা">মসলা</option>
+              <option value="নিত্যপণ্য">নিত্যপণ্য</option>
+            </select>
+            <input id="pImg" type="url" placeholder="ছবির লিংক (ঐচ্ছিক)" />
+            <button class="btn btn-green" type="submit">পণ্য যোগ করুন</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <small>মোট পণ্য</small>
+          <strong id="statProducts">0টি</strong>
+        </div>
+        <div class="stat-box">
+          <small>মোট অর্ডার</small>
+          <strong id="statOrders">0টি</strong>
+        </div>
       </div>
     </section>
 
-    <!-- অর্ডার তালিকা -->
-    <section id="tab-orders" class="panel hidden">
-      <h2>অর্ডারসমূহ</h2>
-      <div id="ordersList" style="margin-top: 10px;"></div>
-    </section>
-
-    <!-- অ্যাডমিন প্যানেল -->
-    <section id="tab-admin" class="panel hidden">
-      <h2>অ্যাডমিন — নতুন পণ্য যোগ ও নোটিশ</h2>
-      <form onsubmit="addProduct(event)" style="margin-top: 12px;" class="form-grid">
-        <input id="pName" type="text" placeholder="পণ্যের নাম *" required />
-        <input id="pPrice" type="number" placeholder="দাম (টাকায়) *" min="1" required />
-        <input id="pUnit" type="text" placeholder="পরিমাণ (যেমন: ১ কেজি)" value="১ কেজি" />
-        <input id="pStock" type="number" placeholder="স্টক" min="0" value="50" />
-        <select id="pCat">
-          <option value="পাইকারি">পাইকারি</option>
-          <option value="চাল">চাল</option>
-          <option value="ডাল">ডাল</option>
-          <option value="তেল">তেল</option>
-          <option value="মসলা">মসলা</option>
-          <option value="পানীয়">পানীয়</option>
-          <option value="অন্যান্য">অন্যান্য</option>
-        </select>
-        <input id="pImg" type="url" placeholder="ছবির লিংক (ঐচ্ছিক)" />
-        <button class="btn btn-primary" type="submit">পণ্য সংরক্ষণ করুন</button>
-      </form>
-
-      <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line);">
-        <h3 style="font-size: 1rem; margin-bottom: 8px;">📢 চলমান নোটিশ আপডেট</h3>
-        <div class="form-grid">
-          <input id="noticeInput" type="text" placeholder="নতুন নোটিশ লিখুন..." />
-          <button class="btn btn-primary" type="button" onclick="updateNotice()">নোটিশ সেভ করুন</button>
-        </div>
+    <!-- ৪. কার্ট ও চেকআউট ট্যাব -->
+    <section id="tab-cart" class="hidden">
+      <div class="panel-card">
+        <h2 style="margin-bottom:10px;">🛒 আপনার কার্ট</h2>
+        <div id="cartItems"></div>
+        <p style="margin-top:12px; font-weight:700;">মোট টাকা: ৳<span id="cartTotal">0</span></p>
+        <form onsubmit="placeOrder(event)" class="form-grid">
+          <input id="custName" type="text" placeholder="আপনার নাম *" required />
+          <input id="custPhone" type="tel" placeholder="মোবাইল নম্বর (017...) *" required />
+          <input id="custAddress" type="text" placeholder="ডেলিভারির ঠিকানা *" required />
+          <button class="btn btn-green" type="submit">অর্ডার নিশ্চিত করুন</button>
+        </form>
       </div>
     </section>
   </main>
 
-  <nav class="bottom-bar">
-    <button onclick="showTab('shop')">🏠 দোকান</button>
-    <button onclick="showTab('orders')">📦 অর্ডার</button>
-    <button onclick="showTab('admin')">🛡️ অ্যাডমিন</button>
-    <button onclick="showTab('cart')">🛒 কার্ট</button>
+  <nav class="bottom-nav">
+    <button id="nav-shop" class="nav-item active" type="button" onclick="switchTab('shop')">
+      <span class="ico">🏪</span><span>দোকান</span>
+    </button>
+    <button id="nav-orders" class="nav-item" type="button" onclick="switchTab('orders')">
+      <span class="ico">🚚</span><span>অর্ডার ট্র্যাক</span>
+    </button>
+    <button id="nav-admin" class="nav-item" type="button" onclick="switchTab('admin')">
+      <span class="ico">⚙️</span><span>অ্যাডমিন</span>
+    </button>
+    <button id="nav-cart" class="nav-item" type="button" onclick="switchTab('cart')">
+      <span class="ico">🚀</span><span>কার্ট</span>
+    </button>
   </nav>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
-    import {
-      getFirestore, collection, getDocs, addDoc, updateDoc, doc, getDoc, setDoc, serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+    import { getFirestore, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBQC9J0ZK8Ey1XebXWssBQPGLA79N9AQwk",
@@ -237,294 +314,239 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    const LOCATIONS = ["গোবিন্দল", "সিংগাইর বাজার", "নীলটেক", "পুকুরপাড়া", "ঘোনাপাড়া", "বকচর", "সিংগাইর উপজেলার ভেতরে", "নিজে লেখুন"];
-    let selectedLoc = "গোবিন্দল";
+    const CATEGORIES = ["সব", "চাল ও ডাল", "তেল ও ঘি", "আটা ও ময়দা", "মসলা", "নিত্যপণ্য"];
+    let activeCat = "সব";
     let products = [];
-    let cart = JSON.parse(localStorage.getItem("sakib_cart")) || [];
     let orders = [];
+    let cart = JSON.parse(localStorage.getItem("sakib_cart_v2")) || [];
+    let adminUnlocked = false;
+    let deferredInstallPrompt = null;
 
-    function getDeliveryCharge(loc) {
-      if (!cart.length) return 0;
-      if (["গোবিন্দল", "সিংগাইর বাজার", "নীলটেক", "পুকুরপাড়া", "ঘোনাপাড়া", "বকচর"].includes(loc)) return 20;
-      if (loc === "সিংগাইর উপজেলার ভেতরে") return 40;
-      return 50;
-    }
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
 
-    function setNotice(msg) {
-      document.getElementById("statusNotice").textContent = msg;
-    }
-
-    function saveCart() {
-      localStorage.setItem("sakib_cart", JSON.stringify(cart));
-      updateCounts();
-    }
-
-    function updateCounts() {
-      document.getElementById("cartCount").textContent = cart.reduce((s, i) => s + i.qty, 0);
-      document.getElementById("orderCount").textContent = orders.length;
-    }
-
-    function renderLocations() {
-      const box = document.getElementById("locGrid");
-      box.innerHTML = LOCATIONS.map(loc => {
-        const ch = loc === "নিজে লেখুন" ? "কাস্টম" : "৳" + (["গোবিন্দল", "সিংগাইর বাজার", "নীলটেক", "পুকুরপাড়া", "ঘোনাপাড়া", "বকচর"].includes(loc) ? 20 : loc === "সিংগাইর উপজেলার ভেতরে" ? 40 : 50);
-        return `<button type="button" class="loc-btn ${selectedLoc === loc ? "active" : ""}" onclick="selectLocation('${loc}')">${loc}<br/><small>${ch}</small></button>`;
-      }).join("");
-      document.getElementById("customLoc").classList.toggle("hidden", selectedLoc !== "নিজে লেখুন");
-    }
-
-    window.selectLocation = function(loc) {
-      selectedLoc = loc;
-      renderLocations();
-      renderCart();
+    window.triggerInstall = async function() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+      } else {
+        alert('ব্রাউজারের মেনু (⋮) থেকে "Add to Home Screen" বা "Install app" সিলেক্ট করুন।');
+      }
     };
 
-    window.togglePayFields = function() {
-      const pm = document.getElementById("payMethod").value;
-      const need = pm === "Bkash" || pm === "Nogod";
-      document.getElementById("senderNumber").classList.toggle("hidden", !need);
-      document.getElementById("trxId").classList.toggle("hidden", !need);
-      document.getElementById("senderNumber").required = need;
-      document.getElementById("trxId").required = need;
+    function renderCategoryPills() {
+      document.getElementById("catPills").innerHTML = CATEGORIES.map(c =>
+        `<button type="button" class="pill-btn ${activeCat === c ? "active" : ""}" onclick="selectCat('${c}')">${c}</button>`
+      ).join("");
+    }
+
+    window.selectCat = function(c) {
+      activeCat = c;
+      renderCategoryPills();
+      renderProducts();
     };
 
-    window.showTab = function(tab) {
-      ["shop", "cart", "orders", "admin"].forEach(t => {
+    function updateBadges() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("cartBadge").textContent = count;
+      document.getElementById("statProducts").textContent = products.length + "টি";
+      document.getElementById("statOrders").textContent = orders.length + "টি";
+      document.getElementById("recentCount").textContent = orders.length;
+    }
+
+    window.switchTab = function(tab) {
+      ["shop", "orders", "admin", "cart"].forEach(t => {
         document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+        document.getElementById("nav-" + t).classList.toggle("active", t === tab);
       });
-      if (tab === "cart") { renderLocations(); renderCart(); }
+      if (tab === "cart") renderCart();
       if (tab === "orders") loadAndRenderOrders();
+      if (tab === "admin") loadAndRenderOrders();
+      window.scrollTo(0, 0);
     };
 
     window.renderProducts = function() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const cat = document.getElementById("categoryFilter").value;
       const filtered = products.filter(p =>
-        (cat === "সব পণ্য" || p.category === cat) &&
+        (activeCat === "সব" || p.category === activeCat) &&
         (!q || (p.name || "").toLowerCase().includes(q) || (p.category || "").toLowerCase().includes(q))
       );
-      document.getElementById("productGrid").innerHTML = filtered.map(p => {
-        const out = Number(p.stock ?? 10) <= 0;
-        return `
-          <div class="card">
-            <div>
-              ${p.image ? `<img src="${p.image}" class="p-img" alt="${p.name}" onerror="this.style.display='none'" />` : ""}
-              <span class="badge" style="margin-top:6px;">${p.category || "সাধারণ"}</span>
-              <h3 style="margin-top:6px; font-size:0.96rem;">${p.name}</h3>
-              <p class="meta">${p.unit || "১ কেজি"} | স্টক: ${p.stock ?? 10}</p>
-            </div>
-            <div>
-              <p class="price">৳${p.price}</p>
-              <button class="btn btn-primary" style="width:100%; margin-top:6px;" ${out ? "disabled" : ""} onclick="addToCart('${p.id}')">
-                ${out ? "স্টক শেষ" : "কার্টে যোগ করুন"}
-              </button>
-            </div>
+      document.getElementById("prodCountLabel").textContent = filtered.length + "টি পণ্য পাওয়া গেছে";
+      document.getElementById("productGrid").innerHTML = filtered.map(p => `
+        <div class="card">
+          <div>
+            ${p.image ? `<img class="p-img" src="${p.image}" alt="${p.name}" onerror="this.style.display='none'" />` : ""}
+            <span class="badge" style="margin-top:6px;">${p.category || "নিত্যপণ্য"}</span>
+            <h4 style="margin-top:6px; font-size:0.98rem;">${p.name}</h4>
+            <small style="color:var(--muted);">${p.unit || "১ কেজি"}</small>
           </div>
-        `;
-      }).join("") || "<p>কোনো পণ্য পাওয়া যায়নি।</p>";
+          <div>
+            <p class="price">৳${p.price}</p>
+            <button class="btn btn-green" style="margin-top:6px;" onclick="addToCart('${p.id}')">কার্টে যোগ করুন</button>
+          </div>
+        </div>
+      `).join("") || "<p>কোনো পণ্য পাওয়া যায়নি। অ্যাডমিন ট্যাব থেকে পণ্য যোগ করুন।</p>";
     };
 
     window.addToCart = function(id) {
       const p = products.find(pr => String(pr.id) === String(id));
       if (!p) return;
-      const item = cart.find(c => String(c.id) === String(id));
-      if (item) item.qty += 1;
-      else cart.push({ id: p.id, name: p.name, price: Number(p.price), unit: p.unit || "১ কেজি", qty: 1 });
-      saveCart();
+      const ex = cart.find(i => String(i.id) === String(id));
+      if (ex) ex.qty += 1;
+      else cart.push({ id: p.id, name: p.name, price: Number(p.price), qty: 1 });
+      localStorage.setItem("sakib_cart_v2", JSON.stringify(cart));
+      updateBadges();
     };
 
     window.changeQty = function(id, delta) {
-      const item = cart.find(c => String(c.id) === String(id));
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) cart = cart.filter(c => String(c.id) !== String(id));
-      saveCart();
+      const ex = cart.find(i => String(i.id) === String(id));
+      if (!ex) return;
+      ex.qty += delta;
+      if (ex.qty <= 0) cart = cart.filter(i => String(i.id) !== String(id));
+      localStorage.setItem("sakib_cart_v2", JSON.stringify(cart));
+      updateBadges();
       renderCart();
     };
 
     function renderCart() {
       const box = document.getElementById("cartItems");
-      const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      const del = getDeliveryCharge(selectedLoc);
-      document.getElementById("subTotal").textContent = sub;
-      document.getElementById("delCharge").textContent = del;
-      document.getElementById("cartTotal").textContent = sub + del;
-
       if (!cart.length) {
         box.innerHTML = "<p>কার্ট খালি আছে।</p>";
+        document.getElementById("cartTotal").textContent = "0";
         return;
       }
       box.innerHTML = cart.map(i => `
-        <div class="row-item">
-          <div><strong>${i.name}</strong> <small>(${i.unit})</small> — ৳${i.price} × ${i.qty}</div>
-          <div>
+        <div class="list-row">
+          <div><strong>${i.name}</strong> — ৳${i.price} × ${i.qty}</div>
+          <div style="display:flex; gap:6px;">
             <button type="button" class="btn btn-outline" onclick="changeQty('${i.id}', -1)">-</button>
             <button type="button" class="btn btn-outline" onclick="changeQty('${i.id}', 1)">+</button>
           </div>
         </div>
       `).join("");
+      document.getElementById("cartTotal").textContent = cart.reduce((s, i) => s + i.price * i.qty, 0);
     }
-
-    async function loadNotice() {
-      try {
-        const snap = await getDoc(doc(db, "settings", "general"));
-        if (snap.exists() && snap.data().notice) {
-          document.getElementById("topNoticeBar").textContent = "📢 " + snap.data().notice;
-        }
-      } catch (_) {}
-    }
-
-    window.updateNotice = async function() {
-      const txt = document.getElementById("noticeInput").value.trim();
-      if (!txt) return;
-      try {
-        await setDoc(doc(db, "settings", "general"), { notice: txt }, { merge: true });
-        document.getElementById("topNoticeBar").textContent = "📢 " + txt;
-        document.getElementById("noticeInput").value = "";
-        setNotice("নোটিশ আপডেট হয়েছে!");
-      } catch (e) {
-        alert("নোটিশ সেভ করা যায়নি।");
-      }
-    };
 
     async function loadProducts() {
       try {
         const snap = await getDocs(collection(db, "products"));
         products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        setNotice(products.length ? "Firestore থেকে লাইভ পণ্য লোড হয়েছে।" : "Firestore যুক্ত আছে। অ্যাডমিন থেকে পণ্য যোগ করুন।");
-      } catch (err) {
-        console.error(err);
-        setNotice("Firestore লোড করতে সমস্যা হয়েছে।");
-      } finally {
-        window.renderProducts();
+        document.getElementById("dbStatus").textContent = "Firestore থেকে লাইভ পণ্য সংযুক্ত।";
+      } catch (e) {
+        console.error(e);
+        document.getElementById("dbStatus").textContent = "Firestore লোড করতে সমস্যা হয়েছে।";
       }
+      updateBadges();
+      renderProducts();
     }
 
     window.placeOrder = async function(e) {
       e.preventDefault();
       if (!cart.length) return alert("আগে কার্টে পণ্য যোগ করুন।");
-      const finalLoc = selectedLoc === "নিজে লেখুন" ? document.getElementById("customLoc").value.trim() : selectedLoc;
-      if (!finalLoc) return alert("ডেলিভারি জায়গার নাম দিন।");
-      const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      const del = getDeliveryCharge(selectedLoc);
-      const pm = document.getElementById("payMethod").value;
-
+      const orderCode = "ORD-" + Math.floor(1000 + Math.random() * 9000);
       try {
         await addDoc(collection(db, "orders"), {
-          orderCode: "ORD-" + Date.now().toString().slice(-4),
+          orderCode,
           name: document.getElementById("custName").value.trim(),
           phone: document.getElementById("custPhone").value.trim(),
-          district: document.getElementById("custDistrict").value.trim(),
-          area: document.getElementById("custArea").value.trim(),
           address: document.getElementById("custAddress").value.trim(),
-          location: finalLoc,
-          paymentMethod: pm,
-          senderNumber: document.getElementById("senderNumber").value.trim(),
-          transactionId: document.getElementById("trxId").value.trim(),
           items: cart,
-          subtotal: sub,
-          deliveryCharge: del,
-          total: sub + del,
+          total: cart.reduce((s, i) => s + i.price * i.qty, 0),
           status: "Pending",
-          cancelledByCustomer: false,
           createdAt: serverTimestamp()
         });
         cart = [];
-        saveCart();
+        localStorage.setItem("sakib_cart_v2", JSON.stringify(cart));
         e.target.reset();
-        setNotice("অর্ডার সফলভাবে সেভ হয়েছে!");
-        window.showTab("orders");
+        updateBadges();
+        switchTab("orders");
       } catch (err) {
         console.error(err);
         alert("অর্ডার সেভ করা যায়নি।");
       }
     };
 
-    async function loadAndRenderOrders() {
-      const box = document.getElementById("ordersList");
-      box.innerHTML = "<p>অর্ডার লোড হচ্ছে...</p>";
+    window.renderOrders = function() {
+      const q = (document.getElementById("trackQuery")?.value || "").trim().toLowerCase();
+      const list = orders.filter(o =>
+        !q ||
+        String(o.orderCode || "").toLowerCase().includes(q) ||
+        String(o.phone || "").toLowerCase().includes(q)
+      );
+      document.getElementById("ordersList").innerHTML = list.length ? list.map(o => `
+        <div class="panel-card" style="padding:14px;">
+          <div class="list-row" style="border:none; padding:0;">
+            <div>
+              <strong>${o.orderCode || "ORD"}</strong> — ${o.name || ""} (${o.phone || ""})<br/>
+              <small style="color:var(--muted);">${o.address || ""} | মোট: ৳${o.total || 0}</small>
+            </div>
+            <span class="badge">${o.status || "Pending"}</span>
+          </div>
+        </div>
+      `).join("") : "<p style='color:var(--muted);'>কোনো অর্ডার পাওয়া যায়নি।</p>";
+    };
+
+    window.loadAndRenderOrders = async function() {
       try {
         const snap = await getDocs(collection(db, "orders"));
         orders = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
-        updateCounts();
-        box.innerHTML = orders.length ? orders.map(o => `
-          <div class="row-item">
-            <div>
-              <strong>${o.orderCode || o.docId}</strong> — ${o.name} (${o.phone})<br/>
-              <small>${o.location || ""}, ${o.address || ""}, ${o.area || ""}, ${o.district || ""}</small><br/>
-              <small>পেমেন্ট: ${o.paymentMethod || "CoD"} | মোট: ৳${o.total}</small>
-            </div>
-            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-              <select onchange="updateOrderStatus('${o.docId}', this.value)" style="width:auto;">
-                <option value="Pending" ${o.status === "Pending" ? "selected" : ""}>Pending</option>
-                <option value="Confirmed" ${o.status === "Confirmed" ? "selected" : ""}>Confirmed</option>
-                <option value="On Delivery" ${o.status === "On Delivery" ? "selected" : ""}>On Delivery</option>
-                <option value="Delivered" ${o.status === "Delivered" ? "selected" : ""}>Delivered</option>
-                <option value="Cancelled" ${o.status === "Cancelled" ? "selected" : ""}>Cancelled</option>
-              </select>
-              ${o.status === "Pending" && !o.cancelledByCustomer
-                ? `<button type="button" class="btn btn-danger" onclick="cancelOrder('${o.docId}')">বাতিল</button>`
-                : ""}
-            </div>
-          </div>
-        `).join("") : "<p>এখনো কোনো অর্ডার নেই।</p>";
-      } catch (err) {
-        console.error(err);
-        box.innerHTML = "<p>অর্ডার লোড করা যায়নি।</p>";
-      }
-    }
-
-    window.updateOrderStatus = async function(docId, status) {
-      try {
-        await updateDoc(doc(db, "orders", docId), { status });
-        setNotice(`অর্ডার স্ট্যাটাস "${status}" করা হয়েছে।`);
       } catch (e) {
-        alert("স্ট্যাটাস আপডেট করা যায়নি।");
+        console.error(e);
       }
+      updateBadges();
+      renderOrders();
     };
 
-    window.cancelOrder = async function(docId) {
-      if (!confirm("অর্ডারটি বাতিল করতে চান?")) return;
-      try {
-        await updateDoc(doc(db, "orders", docId), { status: "Cancelled", cancelledByCustomer: true });
-        await loadAndRenderOrders();
-        setNotice("অর্ডার বাতিল করা হয়েছে।");
-      } catch (e) {
-        alert("বাতিল করা যায়নি।");
+    window.toggleAdminLock = function() {
+      if (adminUnlocked) {
+        adminUnlocked = false;
+        document.getElementById("adminControls").classList.add("hidden");
+        document.getElementById("unlockBtn").textContent = "🔒 আনলক করুন";
+        return;
+      }
+      const pin = prompt("অ্যাডমিন পিন দিন (1234):");
+      if (pin === "1234") {
+        adminUnlocked = true;
+        document.getElementById("adminControls").classList.remove("hidden");
+        document.getElementById("unlockBtn").textContent = "🔓 আনলক আছে";
+      } else if (pin !== null) {
+        alert("ভুল পিন!");
       }
     };
 
     window.addProduct = async function(e) {
       e.preventDefault();
+      if (!adminUnlocked) return alert("আগে অ্যাডমিন পিন আনলক করুন।");
       try {
         await addDoc(collection(db, "products"), {
           name: document.getElementById("pName").value.trim(),
           price: Number(document.getElementById("pPrice").value),
           unit: document.getElementById("pUnit").value.trim() || "১ কেজি",
-          stock: Number(document.getElementById("pStock").value) || 0,
           category: document.getElementById("pCat").value,
           image: document.getElementById("pImg").value.trim(),
           createdAt: serverTimestamp()
         });
         e.target.reset();
         await loadProducts();
-        setNotice("নতুন পণ্য Firestore-এ সেভ হয়েছে!");
-        window.showTab("shop");
+        switchTab("shop");
       } catch (err) {
         console.error(err);
-        alert("পণ্য সেভ করা যায়নি।");
+        alert("পণ্য যোগ করা যায়নি।");
       }
     };
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(err => console.error("SW error:", err));
+        navigator.serviceWorker.register("./sw.js").catch(err => console.error("SW:", err));
       });
     }
 
-    updateCounts();
-    loadNotice();
+    renderCategoryPills();
     loadProducts();
+    loadAndRenderOrders();
   </script>
 </body>
 </html>
