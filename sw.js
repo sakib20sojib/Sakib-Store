@@ -1,4 +1,4 @@
-const C = 'sakib-store-v23';
+const C = 'sakib-store-v24';
 const ASSETS = ['./', './index.html', './admin.html', './manifest.json', './admin-manifest.json'];
 
 self.addEventListener('install', e => {
@@ -48,7 +48,7 @@ self.addEventListener('push', e => {
   e.waitUntil(self.registration.showNotification(n.title || x.title || 'সাকিব স্টোর', {
     body: n.body || x.body || '',
     icon: n.icon || './icon-192.jpg',
-    badge: './icon-512.png',
+    badge: './icon-192.jpg',
     image: n.image || x.image || undefined,
     data: { link }
   }));
