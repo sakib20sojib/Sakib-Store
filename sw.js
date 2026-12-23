@@ -1,4 +1,4 @@
-const C = 'sakib-store-v24';
+const C = 'sakib-store-v25';
 const ASSETS = ['./', './index.html', './admin.html', './manifest.json', './admin-manifest.json'];
 
 self.addEventListener('install', e => {
