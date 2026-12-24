@@ -1,4 +1,4 @@
-const C = 'sakib-store-v26';
+const C = 'sakib-store-v27';
 const ASSETS = ['./', './index.html', './admin.html', './manifest.json', './admin-manifest.json'];
 
 self.addEventListener('install', e => {
@@ -24,7 +24,7 @@ self.addEventListener('fetch', e => {
           caches.open(C).then(c => c.put(e.request, clone));
           return r;
         })
-        .catch(() => caches.match(e.request).then(r => r || caches.match('./index.html')))
+        .catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match(u.pathname.endsWith('/admin.html') ? './admin.html' : './index.html')))
     );
     return;
   }
@@ -44,11 +44,11 @@ self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (err) { d = { notification: { body: e.data ? e.data.text() : '' } }; }
   const n = d.notification || {}, x = d.data || {};
-  const link = (d.fcmOptions && d.fcmOptions.link) || n.click_action || x.link || x.url || './';
+  const link = (d.fcmOptions && d.fcmOptions.link) || n.click_action || x.link || x.url || './index.html';
   e.waitUntil(self.registration.showNotification(n.title || x.title || 'সাকিব স্টোর', {
     body: n.body || x.body || '',
-    icon: n.icon || './icon-192.png',
-    badge: './icon-192.png',
+    icon: n.icon || './icon-512.png',
+    badge: './icon-512.png',
     image: n.image || x.image || undefined,
     data: { link }
   }));
@@ -56,9 +56,9 @@ self.addEventListener('push', e => {
 
 self.addEventListener('notificationclick', e => {
   e.notification.close();
-  const link = new URL((e.notification.data && e.notification.data.link) || './', self.registration.scope).href;
+  const link = new URL((e.notification.data && e.notification.data.link) || './index.html', self.registration.scope).href;
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(cs => {
-    for (const c of cs) if (c.url.startsWith(self.registration.scope) && 'focus' in c) return c.focus();
+    for (const c of cs) if (new URL(c.url).pathname === new URL(link).pathname && 'focus' in c) return c.focus();
     return self.clients.openWindow(link);
   }));
 });
